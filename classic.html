@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Simarjeet Kaur | GenAI & Backend Engineer</title>
+<meta name="description" content="Simarjeet Kaur — GenAI & Backend Engineer. LLM pipelines in production at District by Zomato, low-latency C++, and products I build for real people." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script>document.documentElement.dataset.theme = localStorage.getItem('theme') || 'dark';</script>
+<style>
+:root{
+  --bg:#F4F1F9; --bg-2:#ECE6F3; --surface:#FFFFFF; --line:#E2DCEC;
+  --ink:#1C1B2E; --ink-2:#4A4863; --ink-3:#7C7996;
+  --violet:#6F5EE0; --violet-2:#8B7CF6; --violet-soft:#EAE6FF;
+  --coral:#E8704F; --coral-soft:#FFE7DE; --mint:#2F9E7E; --mint-soft:#DDF3EB; --amber:#C98A1B; --amber-soft:#FCEFD3;
+  --display:'Bricolage Grotesque',system-ui,sans-serif;
+  --body:'Plus Jakarta Sans',system-ui,sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,monospace;
+  --r:18px; --shadow:0 1px 2px rgba(28,27,46,.04),0 8px 24px rgba(28,27,46,.06);
+  --panel:#1C1B2E; --on-ink:#FFFFFF; --on-violet:#FFFFFF; --nav-bg:rgba(244,241,249,.85); --feature:#FFFFFF;
+}
+[data-theme="dark"]{
+  --bg:#100F1A; --bg-2:#16152A; --surface:#1A1930; --line:#2C2A48;
+  --ink:#F2F0FA; --ink-2:#C3C0D6; --ink-3:#8C89A6;
+  --violet:#B3A7FF; --violet-2:#8B7CF6; --violet-soft:rgba(139,124,246,.18);
+  --coral:#FF9F7A; --coral-soft:rgba(255,159,122,.14); --mint:#7DD3B8; --mint-soft:rgba(125,211,184,.14); --amber:#F2B54A; --amber-soft:rgba(242,181,74,.14);
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 10px 30px rgba(0,0,0,.35);
+  --panel:#0B0A14; --on-ink:#100F1A; --on-violet:#14131F; --nav-bg:rgba(16,15,26,.82); --feature:#1A1930;
+}
+body{transition:background .3s,color .3s}
+.theme-btn{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;font-size:17px;border:1px solid var(--line);background:var(--surface);transition:transform .2s}
+.theme-btn:hover{transform:rotate(-15deg)}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+::selection{background:var(--violet);color:#fff}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+section{padding:96px 0}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--violet);display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.eyebrow::before{content:'';width:8px;height:8px;border-radius:2px;background:var(--violet);transform:rotate(45deg)}
+h2{font-family:var(--display);font-weight:700;font-size:clamp(32px,4.6vw,46px);line-height:1.08;letter-spacing:-.02em;margin-bottom:14px}
+.lede{color:var(--ink-2);max-width:640px;font-size:17px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:12px;font-weight:600;font-size:15px;border:1.5px solid var(--line);background:var(--surface);transition:transform .15s,box-shadow .2s,border-color .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:var(--shadow);border-color:var(--violet-2)}
+.btn.primary{background:var(--ink);color:var(--on-ink);border-color:var(--ink)}
+.btn.primary:hover{opacity:.88}
+.btn.violet{background:var(--violet);color:var(--on-violet);border-color:var(--violet)}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .7s,transform .7s cubic-bezier(.2,.8,.2,1)}
+.reveal.in{opacity:1;transform:none}
+
+/* nav */
+nav{position:fixed;top:0;left:0;right:0;z-index:50;transition:background .3s,box-shadow .3s}
+nav.scrolled{background:var(--nav-bg);backdrop-filter:blur(12px);box-shadow:0 1px 0 var(--line)}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;height:68px}
+.logo{font-family:var(--mono);font-weight:500;font-size:16px}
+.logo b{color:var(--violet);font-weight:500}
+.nav-links{display:flex;gap:4px;list-style:none;align-items:center}
+.nav-links a{padding:8px 12px;border-radius:10px;font-size:14px;font-weight:500;color:var(--ink-2);transition:background .2s,color .2s}
+.nav-links a:hover,.nav-links a.active{background:var(--violet-soft);color:var(--violet)}
+.nav-links .island{background:var(--ink);color:var(--on-ink)}
+.nav-links .island:hover{background:var(--violet);color:var(--on-violet)}
+#progress{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--violet),var(--coral));z-index:60;width:0}
+
+/* hero */
+.hero{padding:140px 0 80px;position:relative}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(600px 300px at 85% 20%,rgba(139,124,246,.16),transparent 70%),radial-gradient(500px 260px at 10% 80%,rgba(232,112,79,.10),transparent 70%);pointer-events:none}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center;position:relative}
+.status{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;background:var(--surface);border:1px solid var(--line);font-size:13px;font-weight:500;color:var(--ink-2);margin-bottom:22px}
+.status i{width:8px;height:8px;border-radius:50%;background:var(--mint);box-shadow:0 0 0 4px var(--mint-soft);animation:pulse 2s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 7px rgba(47,158,126,.08)}}
+.hero h1{font-family:var(--display);font-weight:800;font-size:clamp(42px,6.4vw,72px);line-height:1.02;letter-spacing:-.035em}
+.hero h1 .hl{color:var(--violet);position:relative;white-space:nowrap}
+.hero h1 .hl::after{content:'';position:absolute;left:0;right:0;bottom:.06em;height:.16em;background:var(--violet-soft);z-index:-1;border-radius:4px}
+.hero-sub{font-size:18px;color:var(--ink-2);margin:22px 0 10px;max-width:560px}
+.typed{font-family:var(--mono);font-size:14px;color:var(--ink-3);height:22px;margin-bottom:28px;white-space:nowrap;overflow:hidden;text-overflow:clip}
+.typed b{color:var(--violet);font-weight:500}
+.typed .caret{display:inline-block;width:8px;height:16px;background:var(--violet);vertical-align:-2px;margin-left:2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.cta{display:flex;flex-wrap:wrap;gap:10px}
+
+/* hero pipeline card */
+.pipe{background:var(--panel);border:1px solid var(--line);color:#F7F5FB;border-radius:22px;padding:22px;box-shadow:0 30px 60px -20px rgba(28,27,46,.35);position:relative;overflow:hidden}
+.pipe-head{display:flex;justify-content:space-between;font-family:var(--mono);font-size:12px;color:#a9a6c4;margin-bottom:18px}
+.pipe-head b{color:#7DD3B8;font-weight:500}
+.stages{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;position:relative}
+.stage{border:1px solid rgba(247,245,251,.12);border-radius:12px;padding:12px 10px;font-size:12px;cursor:pointer;transition:background .2s,border-color .2s}
+.stage:hover,.stage.on{background:rgba(179,167,255,.12);border-color:rgba(179,167,255,.5)}
+.stage b{display:block;font-family:var(--mono);font-size:11px;font-weight:500;margin-bottom:2px}
+.stage:nth-child(1) b{color:#F2B54A}.stage:nth-child(2) b{color:#FF9F7A}.stage:nth-child(3) b{color:#7DD3B8}
+.stage span{color:#c3c0d6}
+.belt{height:46px;margin:16px 0 6px;border-radius:10px;background:repeating-linear-gradient(90deg,#2a2942 0 18px,#24233a 18px 36px);position:relative;overflow:hidden;animation:belt 1.2s linear infinite}
+@keyframes belt{to{background-position:36px 0}}
+.box{position:absolute;top:11px;width:24px;height:24px;border-radius:6px;background:#d6d3e3;animation:ride 6s linear infinite}
+@keyframes ride{
+  0%{left:-30px;background:#d6d3e3}
+  33%{background:#d6d3e3} 34%{background:#F2B54A}
+  66%{background:#F2B54A} 67%{background:#FF9F7A}
+  85%{background:#FF9F7A} 86%{background:#7DD3B8;transform:none}
+  100%{left:calc(100% + 10px);background:#7DD3B8;transform:translateY(-14px) scale(.4)}
+}
+.pipe-detail{font-size:13px;color:#c3c0d6;min-height:60px;margin-top:10px;line-height:1.55}
+.pipe-detail strong{color:#fff;font-weight:600}
+.pipe-foot{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+.pipe-foot span{font-family:var(--mono);font-size:11px;padding:3px 8px;border-radius:999px;border:1px solid rgba(247,245,251,.14);color:#c3c0d6}
+
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:64px;position:relative}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:20px}
+.stat b{font-family:var(--display);font-size:34px;font-weight:700;letter-spacing:-.02em;display:block;line-height:1.1}
+.stat span{font-size:13.5px;color:var(--ink-3)}
+
+/* experience */
+.exp{display:grid;grid-template-columns:280px 1fr;gap:28px;margin-top:40px}
+.exp-side{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:24px;align-self:start;position:sticky;top:96px}
+.exp-side h3{font-family:var(--display);font-size:22px;font-weight:700;line-height:1.2}
+.exp-side .co{color:var(--violet);font-weight:600;margin:4px 0 10px}
+.exp-side .when{font-family:var(--mono);font-size:12.5px;color:var(--ink-3)}
+.exp-list{display:grid;gap:12px}
+.exp-item{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:20px 22px;display:grid;grid-template-columns:44px 1fr;gap:14px;transition:transform .2s,box-shadow .2s,border-color .2s}
+.exp-item:hover{transform:translateX(4px);box-shadow:var(--shadow);border-color:var(--violet-2)}
+.exp-item .ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-size:20px;background:var(--violet-soft)}
+.exp-item h4{font-family:var(--display);font-size:18px;font-weight:700;margin-bottom:2px}
+.exp-item p{color:var(--ink-2);font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chips span{font-family:var(--mono);font-size:11.5px;padding:4px 10px;border-radius:999px;background:var(--bg);border:1px solid var(--line);color:var(--ink-2)}
+
+/* projects */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:32px 0 24px}
+.filter{padding:8px 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);font-size:14px;font-weight:600;color:var(--ink-2);transition:.2s}
+.filter:hover{border-color:var(--violet-2)}
+.filter.active{background:var(--ink);border-color:var(--ink);color:var(--on-ink)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:24px;display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s,border-color .25s,opacity .3s;transform-style:preserve-3d;will-change:transform}
+.card:hover{box-shadow:0 20px 40px -18px rgba(28,27,46,.25);border-color:var(--violet-2)}
+.card.feature{grid-column:span 2;background:linear-gradient(135deg,var(--feature) 40%,var(--violet-soft))}
+.card.hide{display:none}
+.card-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.card .cat{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;padding:4px 10px;border-radius:999px}
+.cat.genai{background:var(--violet-soft);color:var(--violet)}
+.cat.systems{background:var(--coral-soft);color:var(--coral)}
+.cat.full{background:var(--mint-soft);color:var(--mint)}
+.cat.mobile{background:var(--amber-soft);color:var(--amber)}
+.card .emoji{font-size:26px}
+.card h3{font-family:var(--display);font-size:22px;font-weight:700;letter-spacing:-.01em;margin-bottom:8px;line-height:1.2}
+.card p{color:var(--ink-2);font-size:15px;flex:1}
+.card .metric{display:flex;gap:18px;margin:14px 0 4px}
+.card .metric div{font-size:12.5px;color:var(--ink-3)}
+.card .metric b{display:block;font-family:var(--display);font-size:22px;color:var(--ink);font-weight:700}
+.links{display:flex;gap:14px;margin-top:16px;font-weight:600;font-size:14px}
+.links a{color:var(--violet);display:inline-flex;gap:4px;align-items:center}
+.links a:hover{text-decoration:underline}
+
+/* learning timeline */
+#learning{background:var(--panel);color:#F7F5FB;border-block:1px solid var(--line)}
+#learning .eyebrow{color:#B3A7FF}#learning .eyebrow::before{background:#B3A7FF}
+#learning .lede{color:#c3c0d6}
+.track{display:grid;grid-template-columns:repeat(8,1fr);gap:8px;margin:44px 0 22px;position:relative}
+.track::before{content:'';position:absolute;left:4%;right:4%;top:26px;height:2px;background:rgba(247,245,251,.14)}
+.track .fill{position:absolute;left:4%;top:26px;height:2px;background:linear-gradient(90deg,#B3A7FF,#FF9F7A);transition:width .5s cubic-bezier(.2,.8,.2,1)}
+.step{display:flex;flex-direction:column;align-items:center;gap:8px;position:relative;z-index:1}
+.step .dot{width:54px;height:54px;border-radius:16px;display:grid;place-items:center;font-size:22px;background:#2A2942;border:1.5px solid rgba(247,245,251,.14);transition:transform .25s,background .25s,border-color .25s}
+.step:hover .dot{transform:translateY(-3px)}
+.step.on .dot{background:#8B7CF6;border-color:#B3A7FF;transform:translateY(-4px) scale(1.06)}
+.step.seen:not(.on) .dot{border-color:rgba(179,167,255,.6)}
+.step small{font-family:var(--mono);font-size:11px;color:#a9a6c4}
+.step.on small{color:#fff}
+.milestone{display:grid;grid-template-columns:1fr auto;gap:20px;align-items:end;background:#24233a;border:1px solid rgba(247,245,251,.1);border-radius:var(--r);padding:26px 28px;min-height:150px}
+.milestone .k{font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#B3A7FF}
+.milestone h3{font-family:var(--display);font-size:28px;font-weight:700;margin:6px 0 6px;letter-spacing:-.01em}
+.milestone p{color:#c3c0d6;max-width:680px}
+.ms-nav{display:flex;gap:8px}
+.ms-nav button{width:44px;height:44px;border-radius:12px;border:1px solid rgba(247,245,251,.18);font-size:18px;transition:.2s}
+.ms-nav button:hover{background:#8B7CF6;border-color:#8B7CF6}
+.fade{animation:fade .35s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}}
+
+/* skills */
+.skills{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:40px}
+.sk{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:24px}
+.sk h3{font-family:var(--display);font-size:20px;font-weight:700;margin-bottom:4px;display:flex;align-items:center;gap:10px}
+.sk h3 i{width:12px;height:12px;border-radius:3px;transform:rotate(45deg)}
+.sk p{color:var(--ink-3);font-size:14px;margin-bottom:12px}
+.pills{display:flex;flex-wrap:wrap;gap:6px}
+.pills span{padding:6px 12px;border-radius:10px;font-size:13.5px;font-weight:500;background:var(--bg);border:1px solid var(--line);transition:.2s;cursor:default}
+.pills span:hover{background:var(--ink);color:var(--on-ink);border-color:var(--ink);transform:translateY(-2px)}
+
+/* contact */
+.contact{background:var(--surface);border:1px solid var(--line);border-radius:28px;padding:56px;display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center;position:relative;overflow:hidden}
+.contact::after{content:'';position:absolute;right:-80px;top:-80px;width:280px;height:280px;border-radius:50%;background:radial-gradient(circle,rgba(139,124,246,.18),transparent 70%)}
+.contact .cta{margin-top:24px}
+.socials{display:grid;gap:10px;position:relative;z-index:1}
+.socials a{display:flex;justify-content:space-between;align-items:center;padding:16px 18px;border-radius:14px;border:1px solid var(--line);background:var(--bg);font-weight:600;transition:.2s}
+.socials a:hover{background:var(--ink);color:var(--on-ink);border-color:var(--ink);transform:translateX(4px)}
+.socials a span{font-family:var(--mono);font-size:12px;font-weight:400;opacity:.7}
+#copyToast{font-family:var(--mono);font-size:12px;color:var(--mint);margin-top:10px;height:18px}
+footer{padding:40px 0 60px;font-family:var(--mono);font-size:12.5px;color:var(--ink-3);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+
+@media (max-width:900px){
+  .hero-grid,.exp,.contact{grid-template-columns:1fr}
+  .exp-side{position:static}
+  .grid,.skills{grid-template-columns:1fr 1fr}
+  .stats{grid-template-columns:1fr 1fr}
+  .nav-links li:not(.keep){display:none}
+  .track{grid-template-columns:repeat(4,1fr);row-gap:20px}
+  .track::before,.track .fill{display:none}
+  .contact{padding:32px}
+}
+@media (max-width:600px){
+  .grid,.skills{grid-template-columns:1fr}
+  .card.feature{grid-column:auto}
+  section{padding:72px 0}
+  .milestone{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+
+<nav id="nav">
+  <div class="wrap nav-inner">
+    <a class="logo" href="#top">simarjeet<b>.kaur</b></a>
+    <ul class="nav-links">
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#learning">Learning</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li class="keep"><a href="https://drive.google.com/file/d/1bXiv_VEabV9TBCg82iTSzQ9wMAdT5rBR/view" target="_blank" rel="noopener">Résumé ↗</a></li>
+      <li class="keep"><a class="island" href="./">🏝️ 3D Island</a></li>
+      <li class="keep"><button class="theme-btn" id="themeBtn" aria-label="Toggle light / dark mode">☀️</button></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div class="reveal">
+        <div class="status"><i></i>Open to AI/ML &amp; Backend SDE roles · Gurgaon / Remote</div>
+        <h1>Hi, I'm Simarjeet.<br>I turn <span class="hl">LLMs</span> into products that ship.</h1>
+        <p class="hero-sub">GenAI &amp; Backend Engineer. I spent six months on the GenAI Platform team at <strong>District by Zomato</strong>, where my LLM pipelines, semantic search and agent tools ran in production for real users every day.</p>
+        <div class="typed" aria-hidden="true">$ <b id="typed"></b><span class="caret"></span></div>
+        <div class="cta">
+          <a class="btn primary" href="#projects">See my work</a>
+          <a class="btn violet" href="./">🏝️ Explore the 3D island</a>
+          <a class="btn" href="https://drive.google.com/file/d/1bXiv_VEabV9TBCg82iTSzQ9wMAdT5rBR/view" target="_blank" rel="noopener">Résumé ↗</a>
+        </div>
+      </div>
+
+      <div class="pipe reveal" aria-label="Animated sketch of my image tagging and search pipeline">
+        <div class="pipe-head"><span>genai-pipeline · prod</span><b>● healthy</b></div>
+        <div class="stages" id="stages">
+          <button class="stage" data-i="0"><b>01 · TAG</b><span>LLM tagger</span></button>
+          <button class="stage" data-i="1"><b>02 · CURATE</b><span>LLM + web</span></button>
+          <button class="stage" data-i="2"><b>03 · EMBED</b><span>hybrid search</span></button>
+        </div>
+        <div class="belt">
+          <div class="box" style="animation-delay:0s"></div><div class="box" style="animation-delay:-1.5s"></div>
+          <div class="box" style="animation-delay:-3s"></div><div class="box" style="animation-delay:-4.5s"></div>
+        </div>
+        <div class="pipe-detail" id="pipeDetail">Tap a stage ↑ to see what it does.</div>
+        <div class="pipe-foot"><span>Airflow</span><span>Gemini</span><span>OpenSearch</span><span>MCP</span></div>
+      </div>
+    </div>
+
+    <div class="stats">
+      <div class="stat reveal"><b data-count="6">0</b><span>months shipping GenAI in production</span></div>
+      <div class="stat reveal"><b data-count="5" data-suffix="+">0</b><span>pipelines in prod: tagging, curation, moderation, search, agents</span></div>
+      <div class="stat reveal"><b data-count="9.6" data-dec="1">0</b><span>CGPA · Computer Engg, Thapar · Merit Scholar</span></div>
+      <div class="stat reveal"><b data-count="7" data-suffix="M/s">0</b><span>events matched by my C++ order-book engine</span></div>
+    </div>
+  </div>
+</header>
+
+<section id="experience">
+  <div class="wrap">
+    <div class="eyebrow">Experience</div>
+    <h2 class="reveal">Where I learned to ship.</h2>
+    <p class="lede reveal">Six months on a GenAI platform team taught me what it takes to run LLM features in production: careful retries, idempotent pipelines, cost-aware inference, and debugging when things break at the worst possible time.</p>
+    <div class="exp">
+      <aside class="exp-side reveal">
+        <h3>GenAI Platform Intern</h3>
+        <div class="co">District by Zomato</div>
+        <div class="when">Jan 2026 – Jun 2026 · Gurgaon</div>
+        <div class="chips"><span>Python</span><span>FastAPI</span><span>Gemini</span><span>Airflow</span><span>AWS</span><span>DynamoDB</span><span>OpenSearch</span><span>Embeddings</span><span>MCP</span></div>
+      </aside>
+      <div class="exp-list">
+        <div class="exp-item reveal"><div class="ic">🏷️</div><div><h4>LLM image tagging</h4><p>A two-stage pipeline classifying restaurant imagery against a 36-tag taxonomy, with confidence-score bucketing, batch inference for cost efficiency, and idempotent, city-configurable Airflow DAGs.</p></div></div>
+        <div class="exp-item reveal"><div class="ic">✍️</div><div><h4>Summary curation → hybrid search</h4><p>A three-stage pipeline (aggregation → LLM + web enrichment → synthesis). Its outputs were embedded to power semantic autosuggest and OpenSearch hybrid search.</p></div></div>
+        <div class="exp-item reveal"><div class="ic">🎬</div><div><h4>Video moderation</h4><p>Multimodal LLMs behind a centralized AI Gateway with model routing.</p></div></div>
+        <div class="exp-item reveal"><div class="ic">🤖</div><div><h4>MCP server &amp; agents</h4><p>Exposed Shopping and Movies platform capabilities as tools for AI agents, and integrated curated summaries into a Dining Concierge chatbot.</p></div></div>
+        <div class="exp-item reveal"><div class="ic">🛠️</div><div><h4>Production fixes</h4><p>Migrated a production chatbot service across ML platforms and fixed live user-facing CTA and tonality bugs.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects" style="padding-top:0">
+  <div class="wrap">
+    <div class="eyebrow">Projects</div>
+    <h2 class="reveal">Things I've built.</h2>
+    <p class="lede reveal">GenAI systems, low-level backend work, a real app my family uses every day, and the iOS apps where it all started.</p>
+    <div class="filters" role="tablist" aria-label="Project filters">
+      <button class="filter active" data-f="all">All</button>
+      <button class="filter" data-f="genai">GenAI / ML</button>
+      <button class="filter" data-f="systems">Systems</button>
+      <button class="filter" data-f="full">Full-stack</button>
+      <button class="filter" data-f="mobile">Mobile</button>
+    </div>
+    <div class="grid">
+      <article class="card feature reveal" data-cat="full">
+        <div class="card-top"><span class="cat full">Full-stack · in use daily</span><span class="emoji">🚐</span></div>
+        <h3>Van Ledger</h3>
+        <p>My family runs a delivery van on day and night shifts, and every rupee lived in a paper register. I replaced it with a phone-first app: drivers log expenses and payments for their own shift, and admins see profit, driver balances and fixed costs. Access is enforced in Postgres with row-level security, every write lands in an audit log, and bill photos are compressed on the phone before upload.</p>
+        <div class="chips"><span>Next.js 16</span><span>TypeScript</span><span>Supabase</span><span>Postgres RLS</span><span>Tailwind</span></div>
+        <div class="links"><a href="https://van-ledger.vercel.app" target="_blank" rel="noopener">Live app ↗</a><a href="https://github.com/Simarjeet06/van-ledger" target="_blank" rel="noopener">GitHub ↗</a></div>
+      </article>
+      <article class="card reveal" data-cat="systems">
+        <div class="card-top"><span class="cat systems">Systems · C++17</span><span class="emoji">⚡</span></div>
+        <h3>Order-book engine</h3>
+        <p>A low-latency limit order book and matching engine. O(1) best price and cancel, no per-order heap allocation, sharded across threads with a hand-rolled lock-free SPSC ring buffer.</p>
+        <div class="metric"><div><b>7.06M</b>events/s</div><div><b>42 ns</b>p50</div></div>
+        <div class="links"><a href="https://github.com/Simarjeet06/orderbook-engine" target="_blank" rel="noopener">GitHub ↗</a></div>
+      </article>
+      <article class="card reveal" data-cat="genai">
+        <div class="card-top"><span class="cat genai">GenAI · MCP</span><span class="emoji">🎧</span></div>
+        <h3>Freshdesk MCP connector</h3>
+        <p>A read-only MCP server that lets AI agents read helpdesk tickets, threads and contacts over stdio or authenticated HTTP, with input validation and a token-bucket rate limiter that honours Retry-After.</p>
+        <div class="links"><a href="https://github.com/Simarjeet06/freshdesk-connector" target="_blank" rel="noopener">GitHub ↗</a></div>
+      </article>
+      <article class="card reveal" data-cat="genai">
+        <div class="card-top"><span class="cat genai">GenAI</span><span class="emoji">🖼️</span></div>
+        <h3>Image-to-Speech</h3>
+        <p>BLIP captions an image, LLaMA 3 (via Ollama + LangChain) turns the caption into a short story, and gTTS voices it, all in a Streamlit app.</p>
+        <div class="links"><a href="https://github.com/Simarjeet06/Image-To-Speech" target="_blank" rel="noopener">GitHub ↗</a></div>
+      </article>
+      <article class="card reveal" data-cat="genai">
+        <div class="card-top"><span class="cat genai">Deep learning</span><span class="emoji">🧠</span></div>
+        <h3>Alzheimer's progression prediction</h3>
+        <p>A multi-modal model that predicts cognitive scores (MMSE, CDR, ADAS-Cog) from incomplete longitudinal clinical data, handling missing modalities and irregular visits with LSTM-based temporal modelling.</p>
+        <div class="links"><a href="https://github.com/Simarjeet06/AD" target="_blank" rel="noopener">GitHub ↗</a></div>
+      </article>
+      <article class="card reveal" data-cat="systems">
+        <div class="card-top"><span class="cat systems">Systems · C</span><span class="emoji">🔌</span></div>
+        <h3>Multithreaded proxy server</h3>
+        <p>A concurrent proxy server in C with thread pooling, request caching and socket-level networking.</p>
+        <div class="links"><a href="https://github.com/Simarjeet06/MultiThreaded-Proxy-Web-Server" target="_blank" rel="noopener">GitHub ↗</a></div>
+      </article>
+      <article class="card reveal" data-cat="mobile">
+        <div class="card-top"><span class="cat mobile">iOS</span><span class="emoji">🏃‍♀️</span></div>
+        <h3>TrackMate</h3>
+        <p>A run-tracking app with MapKit routes, HealthKit calorie monitoring and Supabase sync.</p>
+        <div class="links"><a href="https://github.com/Simarjeet06/TrackMate" target="_blank" rel="noopener">GitHub ↗</a></div>
+      </article>
+      <article class="card reveal" data-cat="mobile">
+        <div class="card-top"><span class="cat mobile">iOS</span><span class="emoji">📈</span></div>
+        <h3>LeetTrack</h3>
+        <p>Tracks LeetCode progress and problem-solving patterns. Built with SwiftUI and CoreData.</p>
+        <div class="links"><a href="https://github.com/Simarjeet06/LeetTrack" target="_blank" rel="noopener">GitHub ↗</a></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="learning">
+  <div class="wrap">
+    <div class="eyebrow">How I learn</div>
+    <h2 class="reveal">By building, one layer deeper each time.</h2>
+    <p class="lede reveal">I pick something I don't understand yet, build a real thing with it, and ship it. Click through the trail, or use ← → on your keyboard.</p>
+    <div class="track" id="track"><div class="fill" id="fill"></div></div>
+    <div class="milestone" id="milestone"></div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="eyebrow">Skills</div>
+    <h2 class="reveal">My toolkit.</h2>
+    <p class="lede reveal">The tools I reach for daily, tested in production rather than listed for keywords.</p>
+    <div class="skills">
+      <div class="sk reveal"><h3><i style="background:var(--violet)"></i>AI / GenAI</h3><p>Pipelines, retrieval, agents</p>
+        <div class="pills"><span>LLM pipelines</span><span>Structured outputs</span><span>Batch inference</span><span>RAG</span><span>Embeddings</span><span>Hybrid search</span><span>Multimodal LLMs</span><span>MCP</span><span>Model routing</span><span>PyTorch / LSTMs</span></div></div>
+      <div class="sk reveal"><h3><i style="background:var(--coral)"></i>Backend &amp; Systems</h3><p>Services, data, performance</p>
+        <div class="pills"><span>Python</span><span>FastAPI</span><span>Airflow</span><span>PostgreSQL + RLS</span><span>DynamoDB</span><span>MongoDB</span><span>OpenSearch</span><span>AWS</span><span>Docker</span><span>C / C++17</span><span>Lock-free queues</span></div></div>
+      <div class="sk reveal"><h3><i style="background:var(--mint)"></i>Product &amp; more</h3><p>Shipping things people use</p>
+        <div class="pills"><span>Next.js</span><span>TypeScript</span><span>Supabase</span><span>Swift</span><span>SwiftUI</span><span>DSA · daily</span><span>Git</span><span>Linux</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" style="padding-top:0">
+  <div class="wrap">
+    <div class="contact reveal">
+      <div>
+        <div class="eyebrow">Contact</div>
+        <h2>Let's build something together.</h2>
+        <p class="lede">I'm looking for AI/ML and Backend SDE roles where I can keep shipping LLM-powered products. If you have a role in mind or just want to talk GenAI, I'd love to hear from you.</p>
+        <div class="cta">
+          <a class="btn primary" href="mailto:simarjeetkaur6603@gmail.com">Email me</a>
+          <button class="btn" id="copyBtn">Copy email</button>
+          <a class="btn" href="https://drive.google.com/file/d/1bXiv_VEabV9TBCg82iTSzQ9wMAdT5rBR/view" target="_blank" rel="noopener">Résumé ↗</a>
+        </div>
+        <div id="copyToast"></div>
+      </div>
+      <div class="socials">
+        <a href="https://github.com/Simarjeet06" target="_blank" rel="noopener">GitHub <span>@Simarjeet06 ↗</span></a>
+        <a href="https://www.linkedin.com/in/simarjeet-kaur-b50462249/" target="_blank" rel="noopener">LinkedIn <span>simarjeet-kaur ↗</span></a>
+        <a href="https://leetcode.com/u/Simarjeet_06/" target="_blank" rel="noopener">LeetCode <span>Simarjeet_06 ↗</span></a>
+        <a href="./">3D Island <span>play it ↗</span></a>
+      </div>
+    </div>
+  </div>
+  <footer class="wrap"><span>© 2026 Simarjeet Kaur</span><span>python main.py --mode=dream_job</span></footer>
+</section>
+
+<script>
+// nav state + progress
+const nav = document.getElementById('nav'), prog = document.getElementById('progress');
+const links = [...document.querySelectorAll('.nav-links a[href^="#"]')];
+const sections = links.map(a => document.querySelector(a.getAttribute('href')));
+addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', scrollY > 20);
+  const h = document.documentElement.scrollHeight - innerHeight;
+  prog.style.width = (h > 0 ? scrollY / h * 100 : 0) + '%';
+  let cur = -1; sections.forEach((s, i) => { if (s && s.getBoundingClientRect().top < 140) cur = i; });
+  links.forEach((a, i) => a.classList.toggle('active', i === cur));
+}, { passive: true });
+
+// reveal + counters
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return;
+  e.target.classList.add('in'); io.unobserve(e.target);
+  e.target.querySelectorAll('[data-count]').forEach(countUp);
+}), { threshold: .12 });
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+function countUp(el) {
+  const end = parseFloat(el.dataset.count), dec = +(el.dataset.dec || 0), suf = el.dataset.suffix || '';
+  const t0 = performance.now();
+  (function tick(now) {
+    const p = Math.min((now - t0) / 1100, 1), v = end * (1 - Math.pow(1 - p, 3));
+    el.textContent = v.toFixed(dec) + suf;
+    if (p < 1) requestAnimationFrame(tick);
+  })(t0);
+}
+
+// typed line
+const lines = ['airflow dags trigger image_tagging --city=gurgaon', 'opensearch hybrid_search "rooftop cafe"', './orderbook_bench --events=2M  # 7.06M ev/s', 'python main.py --mode=dream_job'];
+const typed = document.getElementById('typed');
+let li = 0, ci = 0, del = false;
+(function type() {
+  const l = lines[li];
+  typed.textContent = l.slice(0, ci);
+  if (!del && ci < l.length) ci++;
+  else if (!del) { del = true; return setTimeout(type, 1600); }
+  else if (ci > 0) ci -= 2;
+  else { del = false; li = (li + 1) % lines.length; ci = 0; }
+  setTimeout(type, del ? 18 : 45);
+})();
+
+// pipeline stages
+const STAGES = [
+  '<strong>LLM tagger.</strong> Classifies restaurant photos against a 36-tag taxonomy, with confidence bucketing and batch inference to keep cost low.',
+  '<strong>Curation.</strong> Aggregates signals, enriches them with an LLM + web search, then synthesizes one clean summary per place.',
+  '<strong>Embed → search.</strong> Summaries become vectors that power semantic autosuggest and OpenSearch hybrid search.',
+];
+document.querySelectorAll('.stage').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('.stage').forEach(x => x.classList.toggle('on', x === b));
+  const d = document.getElementById('pipeDetail'); d.innerHTML = STAGES[b.dataset.i];
+  d.classList.remove('fade'); void d.offsetWidth; d.classList.add('fade');
+}));
+
+// project filter
+document.querySelectorAll('.filter').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('.filter').forEach(x => x.classList.toggle('active', x === b));
+  document.querySelectorAll('.card').forEach(c => c.classList.toggle('hide', b.dataset.f !== 'all' && c.dataset.cat !== b.dataset.f));
+}));
+
+// card tilt
+if (matchMedia('(hover:hover)').matches && !matchMedia('(prefers-reduced-motion:reduce)').matches) {
+  document.querySelectorAll('.card').forEach(c => {
+    c.addEventListener('mousemove', e => {
+      const r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+      c.style.transform = `perspective(900px) rotateX(${-y * 5}deg) rotateY(${x * 6}deg) translateY(-4px)`;
+    });
+    c.addEventListener('mouseleave', () => c.style.transform = '');
+  });
+}
+
+// learning timeline
+const TRAIL = [
+  { y: '2024', icon: '🍎', t: 'Hello, Swift', d: 'First iOS apps: a loan-prediction app, weather, a barcode scanner, a Pokédex. Learned by shipping small things fast.' },
+  { y: '2025', icon: '📱', t: 'SwiftUI, for real', d: 'SheSafe, TrackMate (MapKit + HealthKit + Supabase), LeetTrack, a Threads clone. 5+ iOS apps shipped.' },
+  { y: '2025', icon: '⚙️', t: 'Down to the metal', d: 'A multithreaded proxy web server in C (thread pool, caching, raw sockets) and a parallel file encryptor in C++.' },
+  { y: 'daily', icon: '🧩', t: 'DSA, every single day', d: 'Striver A2Z sheet, Blind 75 and daily LeetCode, tracked publicly in my DSA-Progress repo.' },
+  { y: '2025', icon: '🧠', t: 'Deep learning', d: 'Multi-modal Alzheimer’s progression prediction (LSTMs over incomplete, irregular clinical data) and an image → story → speech pipeline.' },
+  { y: '2026', icon: '🏭', t: 'GenAI in production', d: 'District by Zomato: LLM tagging, curation, hybrid search, video moderation and an MCP server, all running for real users.' },
+  { y: '2026', icon: '🚐', t: 'Building for family', d: 'Van Ledger: replaced my family’s paper register with Next.js + Supabase, with row-level security and an audit log.' },
+  { y: 'now', icon: '⚡', t: 'Low latency & agents', d: 'A C++17 order-book engine at 7M events/s (42 ns p50) with lock-free queues, plus an MCP connector for AI agents.' },
+];
+const track = document.getElementById('track'), ms = document.getElementById('milestone'), fill = document.getElementById('fill');
+let cur = 0; const seen = new Set();
+TRAIL.forEach((m, i) => {
+  const b = document.createElement('button');
+  b.className = 'step'; b.setAttribute('aria-label', `${m.y}: ${m.t}`);
+  b.innerHTML = `<span class="dot">${m.icon}</span><small>${m.y}</small>`;
+  b.onclick = () => show(i); track.appendChild(b);
+});
+function show(i) {
+  cur = (i + TRAIL.length) % TRAIL.length; seen.add(cur);
+  const m = TRAIL[cur];
+  [...track.querySelectorAll('.step')].forEach((s, k) => { s.classList.toggle('on', k === cur); s.classList.toggle('seen', seen.has(k)); });
+  fill.style.width = (cur / (TRAIL.length - 1) * 92) + '%';
+  ms.innerHTML = `<div class="fade"><div class="k">Step ${cur + 1} of ${TRAIL.length} · ${m.y}</div><h3>${m.icon} ${m.t}</h3><p>${m.d}</p></div>
+    <div class="ms-nav"><button aria-label="Previous" onclick="show(cur-1)">←</button><button aria-label="Next" onclick="show(cur+1)">→</button></div>`;
+}
+show(0);
+addEventListener('keydown', e => {
+  const r = document.getElementById('learning').getBoundingClientRect();
+  if (r.top > innerHeight * .6 || r.bottom < innerHeight * .3) return;
+  if (e.key === 'ArrowRight') show(cur + 1);
+  if (e.key === 'ArrowLeft') show(cur - 1);
+});
+
+// theme toggle
+const themeBtn = document.getElementById('themeBtn');
+const syncTheme = () => { const d = document.documentElement.dataset.theme === 'dark'; themeBtn.textContent = d ? '☀️' : '🌙'; themeBtn.title = d ? 'Switch to light mode' : 'Switch to dark mode'; };
+themeBtn.onclick = () => { const r = document.documentElement; r.dataset.theme = r.dataset.theme === 'dark' ? 'light' : 'dark'; localStorage.setItem('theme', r.dataset.theme); syncTheme(); };
+syncTheme();
+
+// copy email
+document.getElementById('copyBtn').onclick = async () => {
+  const t = document.getElementById('copyToast');
+  try { await navigator.clipboard.writeText('simarjeetkaur6603@gmail.com'); t.textContent = '✓ copied to clipboard'; }
+  catch { t.textContent = 'simarjeetkaur6603@gmail.com'; }
+  setTimeout(() => t.textContent = '', 2500);
+};
+</script>
+</body>
+</html>

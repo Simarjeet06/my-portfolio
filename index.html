@@ -2,706 +2,1605 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Simarjeet Kaur | GenAI & Backend Engineer</title>
-<meta name="description" content="Simarjeet Kaur — GenAI & Backend Engineer. I build production LLM pipelines, semantic search, and the infrastructure behind them." />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Simarjeet Kaur | GenAI & Backend Engineer — Simar's Island</title>
+<meta name="description" content="Simarjeet Kaur — GenAI & Backend Engineer. Explore a tiny 3D island of the LLM pipelines, backend systems and apps I've built." />
+<meta property="og:title" content="Simar's Island — Simarjeet Kaur" />
+<meta property="og:description" content="A playable 3D portfolio: GenAI pipelines, backend systems, and a van you can drive." />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root{
-  --ink:#121212;
-  --ink-2:#1A1917;
-  --ink-3:#232120;
-  --line:rgba(245,242,235,.09);
-  --cream:#F5F2EB;
-  --cream-dim:#B9B4A9;
-  --cream-faint:#7E7A70;
-  --gold:#F2B33D;
-  --gold-deep:#D98E1B;
-  --teal:#5FB3A1;
-  --radius:14px;
+  --ink:#14131F; --ink-2:#1C1B2E; --ink-3:#2A2942;
+  --line:rgba(245,242,235,.12);
+  --cream:#F7F5FB; --cream-dim:#C3C0D6; --cream-faint:#8C89A6;
+  --gold:#B3A7FF; --gold-deep:#8B7CF6; --teal:#7DD3B8; --coral:#FF9F7A;
   --mono:'JetBrains Mono',ui-monospace,monospace;
-  --body:'Inter',system-ui,sans-serif;
-  --display:'Fraunces',Georgia,serif;
+  --body:'Plus Jakarta Sans',system-ui,sans-serif;
+  --display:'Bricolage Grotesque',system-ui,sans-serif;
+  --glass:rgba(28,27,46,.78);
 }
 *{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{
-  background:var(--ink);
-  color:var(--cream);
-  font-family:var(--body);
-  font-size:16px;
-  line-height:1.65;
-  -webkit-font-smoothing:antialiased;
-  overflow-x:hidden;
-}
+html,body{height:100%;overflow:hidden;background:#ECE6F3}
+body{font-family:var(--body);color:var(--cream);-webkit-font-smoothing:antialiased;
+  user-select:none;-webkit-user-select:none;touch-action:none}
 ::selection{background:var(--gold);color:var(--ink)}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+a{color:inherit}
+a.pill,a.btn,.logo{text-decoration:none}
+kbd{font-family:var(--mono);font-size:11px;padding:2px 6px;border-radius:5px;
+  background:var(--cream);color:var(--ink);box-shadow:0 2px 0 var(--cream-faint)}
 
-/* ---------- utilities ---------- */
-.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
-.eyebrow{
-  font-family:var(--mono);font-size:12px;letter-spacing:.14em;
-  text-transform:uppercase;color:var(--gold);
-  display:flex;align-items:center;gap:12px;margin-bottom:20px;
-}
-.eyebrow::after{content:'';height:1px;flex:0 0 48px;background:var(--gold);opacity:.4}
-section{padding:110px 0}
-h2{font-family:var(--display);font-weight:500;font-size:clamp(30px,4.5vw,42px);letter-spacing:-.01em;margin-bottom:18px}
-.lede{color:var(--cream-dim);max-width:640px}
+#world{position:fixed;inset:0;width:100%;height:100%;display:block;outline:none}
+#labels{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.lbl{position:absolute;left:0;top:0;white-space:nowrap;will-change:transform;
+  transition:opacity .25s;font-family:var(--mono);font-size:12px;
+  padding:4px 9px;border-radius:999px;background:var(--glass);
+  border:1px solid var(--line);backdrop-filter:blur(6px)}
+.lbl.zone{font-family:var(--display);font-size:22px;font-weight:500;padding:6px 16px;
+  background:rgba(28,27,46,.82);border-color:rgba(179,167,255,.45)}
+.lbl.zone small{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--gold);text-align:center}
+.lbl.chip{font-size:11px;padding:3px 8px}
+.lbl.me{background:var(--gold);color:var(--ink);font-weight:500;border:0}
+.lbl.obj b{color:var(--gold);font-weight:500}
 
-/* reveal on scroll */
-.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s cubic-bezier(.2,.6,.2,1),transform .7s cubic-bezier(.2,.6,.2,1)}
-.reveal.in{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){
-  .reveal{opacity:1;transform:none;transition:none}
-  *{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
-  html{scroll-behavior:auto}
-}
-
-/* ---------- nav ---------- */
-nav{
-  position:fixed;top:0;left:0;right:0;z-index:50;
-  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
-  background:rgba(18,18,18,.72);border-bottom:1px solid var(--line);
-}
-.nav-inner{display:flex;align-items:center;justify-content:space-between;height:64px}
-.logo{font-family:var(--mono);font-size:14px;color:var(--cream);text-decoration:none}
+/* HUD */
+.hud{position:fixed;z-index:5;pointer-events:auto}
+.glass{background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(10px);
+  -webkit-backdrop-filter:blur(10px);border-radius:14px}
+.top-left{top:16px;left:16px;padding:12px 14px;min-width:220px}
+.logo{font-family:var(--mono);font-size:15px;font-weight:500;text-decoration:none}
 .logo b{color:var(--gold);font-weight:500}
-.nav-links{display:flex;gap:30px;list-style:none}
-.nav-links a{
-  color:var(--cream-dim);text-decoration:none;font-size:14px;font-weight:500;
-  transition:color .25s;position:relative;
-}
-.nav-links a::after{
-  content:'';position:absolute;left:0;bottom:-4px;height:1px;width:0;
-  background:var(--gold);transition:width .3s;
-}
-.nav-links a:hover{color:var(--cream)}
-.nav-links a:hover::after{width:100%}
-.nav-cta{
-  font-family:var(--mono);font-size:13px;color:var(--ink)!important;
-  background:var(--gold);padding:8px 16px;border-radius:8px;
-  transition:transform .2s, box-shadow .2s;
-}
-.nav-cta::after{display:none}
-.nav-cta:hover{transform:translateY(-1px);box-shadow:0 6px 18px rgba(242,179,61,.28);color:var(--ink)!important}
-@media(max-width:720px){.nav-links li:not(:last-child){display:none}}
+.role{font-size:12px;color:var(--cream-dim);margin-top:2px}
+.quests{margin-top:10px;border-top:1px solid var(--line);padding-top:8px}
+.quests summary{list-style:none;cursor:pointer;font-family:var(--mono);font-size:11px;
+  letter-spacing:.12em;text-transform:uppercase;color:var(--gold);display:flex;justify-content:space-between}
+.quests summary::-webkit-details-marker{display:none}
+.quests ul{list-style:none;margin-top:6px}
+.quests li{font-size:12.5px;color:var(--cream-dim);padding:3px 0;display:flex;gap:8px;align-items:center}
+.quests li i{width:14px;height:14px;border-radius:4px;border:1.5px solid var(--cream-faint);flex:none;
+  display:grid;place-items:center;font-style:normal;font-size:10px}
+.quests li.done{color:var(--cream);text-decoration:line-through;text-decoration-color:var(--gold)}
+.quests li.done i{background:var(--gold);border-color:var(--gold);color:var(--ink)}
+.quests li.done i::after{content:'✓'}
 
-/* ---------- hero ---------- */
-.hero{padding:170px 0 90px;position:relative}
-.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center}
-@media(max-width:880px){.hero-grid{grid-template-columns:1fr}}
-.hero-kicker{
-  font-family:var(--mono);font-size:13px;color:var(--teal);margin-bottom:22px;
-  display:inline-flex;align-items:center;gap:10px;
-}
-.dot{width:8px;height:8px;border-radius:50%;background:var(--teal);animation:pulse 2s infinite}
-@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(95,179,161,.5)}50%{box-shadow:0 0 0 7px rgba(95,179,161,0)}}
-.wave{display:inline-block;transform-origin:70% 70%;animation:wave 2.4s ease-in-out infinite}
-@keyframes wave{0%,60%,100%{transform:rotate(0)}10%,30%{transform:rotate(16deg)}20%,40%{transform:rotate(-8deg)}}
-.hero-emoji{font-size:clamp(34px,5vw,52px);vertical-align:-4px}
-/* scroll progress */
-#progress{position:fixed;top:0;left:0;height:2px;background:linear-gradient(90deg,var(--gold),var(--gold-deep));width:0;z-index:60;transition:width .1s linear}
-/* girl-coding scene */
-.float-sym{animation:floaty 3.2s ease-in-out infinite}
-.float-sym.d2{animation-delay:1.1s}
-.float-sym.d3{animation-delay:2.2s}
-@keyframes floaty{0%,100%{transform:translateY(0);opacity:.75}50%{transform:translateY(-7px);opacity:1}}
-.steam{stroke:var(--cream-faint);stroke-width:1.4;fill:none;stroke-linecap:round;opacity:0;animation:steam 2.6s ease-out infinite}
-.steam.s2{animation-delay:1.3s}
-@keyframes steam{0%{opacity:0;transform:translateY(4px)}30%{opacity:.6}100%{opacity:0;transform:translateY(-8px)}}
-.codeline{fill:var(--gold);opacity:.85}
-.codeline.c1{animation:codeblink 2.4s steps(1) infinite}
-.codeline.c2{animation:codeblink 2.4s steps(1) .8s infinite}
-.codeline.c3{animation:codeblink 2.4s steps(1) 1.6s infinite}
-@keyframes codeblink{0%{opacity:0}20%{opacity:.85}100%{opacity:.85}}
-h1{
-  font-family:var(--display);font-weight:500;
-  font-size:clamp(40px,6.4vw,66px);line-height:1.06;letter-spacing:-.015em;
-  margin-bottom:22px;
-}
-h1 em{font-style:italic;color:var(--gold)}
-.hero-sub{color:var(--cream-dim);font-size:17px;max-width:520px;margin-bottom:16px}
-.type-line{
-  font-family:var(--mono);font-size:14px;color:var(--cream-faint);
-  margin-bottom:34px;min-height:22px;
-}
-.type-line .prompt{color:var(--gold)}
-.caret{display:inline-block;width:8px;height:16px;background:var(--gold);vertical-align:-2px;animation:blink 1s step-end infinite}
-@keyframes blink{50%{opacity:0}}
-.hero-ctas{display:flex;gap:14px;flex-wrap:wrap}
-.btn{
-  display:inline-flex;align-items:center;gap:8px;
-  font-weight:600;font-size:15px;text-decoration:none;
-  padding:13px 24px;border-radius:10px;transition:transform .2s, box-shadow .2s, background .2s;
-}
-.btn-gold{background:var(--gold);color:var(--ink)}
-.btn-gold:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(242,179,61,.3)}
-.btn-ghost{border:1px solid var(--line);color:var(--cream)}
-.btn-ghost:hover{border-color:var(--gold);color:var(--gold);transform:translateY(-2px)}
+.top-right{top:16px;right:16px;display:flex;gap:8px}
+.pill{padding:9px 14px;font-size:13px;font-weight:500;display:flex;gap:6px;align-items:center;
+  transition:transform .15s,background .2s}
+.pill:hover{transform:translateY(-1px);background:rgba(44,42,70,.9)}
+.pill.gold{background:var(--gold);color:var(--ink);border-color:transparent}
+.pill.gold:hover{background:#c6bdff}
 
-/* staged hero entrance */
-.stage{opacity:0;transform:translateY(18px);animation:rise .8s cubic-bezier(.2,.6,.2,1) forwards}
-.stage:nth-child(1){animation-delay:.05s}
-.stage:nth-child(2){animation-delay:.15s}
-.stage:nth-child(3){animation-delay:.25s}
-.stage:nth-child(4){animation-delay:.35s}
-.stage:nth-child(5){animation-delay:.45s}
-@keyframes rise{to{opacity:1;transform:none}}
+.travel{left:50%;bottom:16px;transform:translateX(-50%);display:flex;gap:4px;padding:5px}
+.travel button{padding:8px 12px;border-radius:10px;font-size:13px;display:flex;gap:6px;align-items:center;
+  color:var(--cream-dim);transition:background .2s,color .2s}
+.travel button:hover,.travel button.here{background:rgba(245,242,235,.08);color:var(--cream)}
+.travel button.here{box-shadow:inset 0 -2px 0 var(--gold)}
 
-/* pipeline signature */
-.pipeline-card{
-  background:linear-gradient(160deg,var(--ink-2),var(--ink-3));
-  border:1px solid var(--line);border-radius:var(--radius);
-  padding:26px 22px 18px;position:relative;overflow:hidden;
-  opacity:0;animation:rise .9s .5s cubic-bezier(.2,.6,.2,1) forwards;
-}
-.pipeline-card::before{
-  content:'';position:absolute;inset:0;
-  background:radial-gradient(600px 200px at 80% -20%,rgba(242,179,61,.08),transparent);
-  pointer-events:none;
-}
-.pipeline-head{
-  font-family:var(--mono);font-size:12px;color:var(--cream-faint);
-  display:flex;justify-content:space-between;margin-bottom:18px;
-}
-.pipeline-head .ok{color:var(--teal)}
-.pipe-svg{width:100%;height:auto;display:block}
-.node{cursor:pointer}
-.node rect{fill:var(--ink);stroke:var(--line);stroke-width:1;rx:9;transition:stroke .25s}
-.node:hover rect{stroke:var(--gold)}
-.node:hover text{fill:var(--cream)}
-.node text{font-family:var(--mono);font-size:11px;fill:var(--cream-dim)}
-.node .sub{font-size:9px;fill:var(--cream-faint)}
-.node.active rect{stroke:var(--gold)}
-.node.active text{fill:var(--cream)}
-.node.active .glow{opacity:1}
-.glow{opacity:0;transition:opacity .4s;fill:none;stroke:var(--gold);stroke-width:1;filter:drop-shadow(0 0 6px rgba(242,179,61,.6))}
-.edge{stroke:var(--line);stroke-width:1.4;fill:none}
-.edge-flow{
-  stroke:var(--gold);stroke-width:1.4;fill:none;
-  stroke-dasharray:6 10;animation:flow 1.4s linear infinite;opacity:.85;
-}
-@keyframes flow{to{stroke-dashoffset:-16}}
-.pipeline-log{
-  font-family:var(--mono);font-size:11.5px;color:var(--cream-faint);
-  border-top:1px solid var(--line);margin-top:16px;padding-top:12px;
-  min-height:20px;white-space:nowrap;overflow:hidden;
-}
-.pipeline-log .t{color:var(--teal)}
+.hint{position:fixed;left:16px;bottom:18px;z-index:4;font-size:12px;color:var(--cream-dim);
+  padding:10px 12px;line-height:1.9;max-width:260px}
+.hint b{color:var(--cream);font-weight:500}
 
-/* stat strip */
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;margin-top:76px}
-@media(max-width:720px){.stats{grid-template-columns:1fr}}
-.stat{background:var(--ink-2);padding:26px 26px}
-.stat b{font-family:var(--display);font-size:30px;font-weight:500;color:var(--gold);display:block;margin-bottom:4px}
-.stat span{font-size:13.5px;color:var(--cream-dim)}
+#prompt{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);z-index:6;
+  padding:11px 18px;font-size:14px;display:none;align-items:center;gap:10px;
+  background:var(--cream);color:var(--ink);border-radius:999px;box-shadow:0 10px 30px rgba(0,0,0,.25);
+  animation:bob 1.6s ease-in-out infinite}
+#prompt.show{display:flex}
+#prompt kbd{background:var(--ink);color:var(--cream);box-shadow:0 2px 0 #000}
+#prompt small{color:#6b665c}
+@keyframes bob{50%{transform:translate(-50%,-4px)}}
 
-/* ---------- experience ---------- */
-.xp-card{
-  border:1px solid var(--line);border-radius:var(--radius);
-  background:var(--ink-2);padding:38px;margin-top:36px;
-  position:relative;overflow:hidden;
-}
-.xp-card::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(var(--gold),var(--gold-deep))}
-.xp-top{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:6px}
-.xp-role{font-family:var(--display);font-size:24px;font-weight:500}
-.xp-co{color:var(--gold);font-weight:600}
-.xp-meta{font-family:var(--mono);font-size:12.5px;color:var(--cream-faint)}
-.xp-list{list-style:none;margin-top:22px;display:grid;gap:14px}
-.xp-list li{
-  padding-left:26px;position:relative;color:var(--cream-dim);font-size:15.5px;
-}
-.xp-list li::before{
-  content:'▸';position:absolute;left:0;color:var(--gold);font-size:14px;top:1px;
-}
-.xp-list b{color:var(--cream);font-weight:600}
-.tagrow{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
-.tag{
-  font-family:var(--mono);font-size:11.5px;color:var(--cream-dim);
-  border:1px solid var(--line);border-radius:99px;padding:5px 12px;
-  transition:border-color .25s,color .25s;
-}
-.tag:hover{border-color:var(--gold);color:var(--gold)}
+#banner{position:fixed;top:20%;left:50%;transform:translate(-50%,-10px);z-index:4;
+  text-align:center;padding:12px 28px 16px;border-radius:18px;background:rgba(28,27,46,.72);backdrop-filter:blur(8px);border:1px solid rgba(179,167,255,.35);pointer-events:none;opacity:0;transition:opacity .5s,transform .5s}
+#banner.show{opacity:1;transform:translate(-50%,0)}
+#banner .k{font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);
+  text-shadow:0 1px 8px rgba(0,0,0,.5)}
+#banner .t{font-family:var(--display);font-size:clamp(30px,5vw,54px);font-weight:500;
+  text-shadow:0 2px 24px rgba(0,0,0,.45)}
 
-/* ---------- projects ---------- */
-.filters{display:flex;gap:8px;flex-wrap:wrap;margin:30px 0 34px}
-.filter{
-  font-family:var(--mono);font-size:12.5px;letter-spacing:.04em;
-  background:none;border:1px solid var(--line);color:var(--cream-dim);
-  padding:8px 16px;border-radius:99px;cursor:pointer;
-  transition:all .25s;
-}
-.filter:hover{border-color:var(--gold);color:var(--gold)}
-.filter.active{background:var(--gold);border-color:var(--gold);color:var(--ink);font-weight:500}
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
-@media(max-width:760px){.grid{grid-template-columns:1fr}}
-.card{
-  border:1px solid var(--line);border-radius:var(--radius);
-  background:var(--ink-2);padding:28px;position:relative;overflow:hidden;
-  transition:transform .3s cubic-bezier(.2,.6,.2,1),border-color .3s,box-shadow .3s;
-  display:flex;flex-direction:column;gap:12px;
-}
-.card::after{
-  content:'';position:absolute;inset:0;opacity:0;transition:opacity .35s;
-  background:radial-gradient(420px 180px at 20% 0%,rgba(242,179,61,.07),transparent);
-  pointer-events:none;
-}
-.card:hover{transform:translateY(-6px);border-color:rgba(242,179,61,.45);box-shadow:0 18px 40px rgba(0,0,0,.35)}
-.card:hover::after{opacity:1}
-.card.hidden{display:none}
-.card-cat{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--teal)}
-.card h3{font-family:var(--display);font-weight:500;font-size:21px}
-.card p{color:var(--cream-dim);font-size:14.5px;flex:1}
-.card .tagrow{margin-top:4px}
-.card-link{
-  font-family:var(--mono);font-size:12.5px;color:var(--gold);text-decoration:none;
-  display:inline-flex;align-items:center;gap:6px;margin-top:6px;
-}
-.card-link span{transition:transform .25s}
-.card-link:hover span{transform:translateX(4px)}
-.card.flag .card-cat{color:var(--gold)}
+#toasts{position:fixed;top:80px;right:16px;z-index:8;display:flex;flex-direction:column;gap:8px;align-items:flex-end;pointer-events:none}
+.toast{padding:11px 14px;font-size:13px;max-width:300px;display:flex;gap:10px;align-items:center;
+  animation:tin .35s ease-out;border-color:rgba(179,167,255,.5)}
+.toast .ic{font-size:18px}
+.toast b{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-weight:500}
+.toast.out{opacity:0;transform:translateX(20px);transition:.4s}
+@keyframes tin{from{opacity:0;transform:translateX(20px)}}
 
-/* ---------- skills ---------- */
-.skills-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:36px}
-@media(max-width:820px){.skills-grid{grid-template-columns:1fr}}
-.skill-col{border:1px solid var(--line);border-radius:var(--radius);background:var(--ink-2);padding:28px}
-.skill-col h3{
-  font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;
-  color:var(--gold);margin-bottom:18px;font-weight:500;
-}
-.skill-col ul{list-style:none;display:grid;gap:10px}
-.skill-col li{color:var(--cream-dim);font-size:14.5px;padding-left:20px;position:relative}
-.skill-col li::before{content:'—';position:absolute;left:0;color:var(--cream-faint)}
-.skill-col.lead{border-color:rgba(242,179,61,.35)}
+#trailCard{position:fixed;left:50%;top:84px;transform:translate(-50%,-12px);z-index:6;width:min(440px,calc(100vw - 24px));
+  padding:16px 18px;opacity:0;pointer-events:none;transition:opacity .35s,transform .35s;border-color:rgba(179,167,255,.45)}
+#trailCard.show{opacity:1;transform:translate(-50%,0)}
+#trailCard .n{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);display:flex;justify-content:space-between}
+#trailCard h4{font-family:var(--display);font-size:21px;font-weight:700;margin:4px 0 4px;display:flex;gap:8px;align-items:center}
+#trailCard p{font-size:13.5px;line-height:1.55;color:var(--cream-dim)}
+#trailCard .dots{display:flex;gap:4px;margin-top:10px}
+#trailCard .dots i{flex:1;height:4px;border-radius:4px;background:rgba(247,245,251,.12)}
+#trailCard .dots i.on{background:var(--gold)}
+/* Panel */
+#panel{position:fixed;top:12px;right:12px;bottom:12px;width:min(460px,calc(100vw - 24px));z-index:9;
+  transform:translateX(calc(100% + 24px));transition:transform .45s cubic-bezier(.2,.8,.2,1);
+  display:flex;flex-direction:column;user-select:text;-webkit-user-select:text;touch-action:pan-y;
+  background:rgba(28,27,46,.92)}
+#panel.open{transform:none}
+#panel .close{position:absolute;top:12px;right:12px;width:34px;height:34px;border-radius:10px;
+  background:rgba(245,242,235,.08);font-size:18px}
+#panel .close:hover{background:rgba(245,242,235,.16)}
+.pbody{overflow:auto;padding:30px 28px 28px;line-height:1.65;font-size:15px}
+.pbody .eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);
+  display:flex;gap:10px;align-items:center;margin-bottom:12px}
+.pbody .eyebrow::after{content:'';height:1px;width:40px;background:var(--gold);opacity:.4}
+.pbody h2{font-family:var(--display);font-weight:700;font-size:32px;line-height:1.15;margin-bottom:12px;letter-spacing:-.01em}
+.pbody h3{font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--teal);margin:22px 0 8px;font-weight:500}
+.pbody p{color:var(--cream-dim);margin-bottom:12px}
+.pbody p strong,.pbody li strong{color:var(--cream);font-weight:500}
+.pbody ul{list-style:none;margin:6px 0 12px}
+.pbody li{position:relative;padding-left:18px;color:var(--cream-dim);margin-bottom:9px}
+.pbody li::before{content:'▸';position:absolute;left:0;color:var(--gold)}
+.pbody .meta{font-family:var(--mono);font-size:12px;color:var(--cream-faint);margin-bottom:14px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 18px}
+.chips span{font-family:var(--mono);font-size:11.5px;padding:4px 9px;border-radius:999px;
+  border:1px solid var(--line);color:var(--cream-dim)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:18px 0}
+.stats div{border:1px solid var(--line);border-radius:12px;padding:12px 10px}
+.stats b{display:block;font-family:var(--display);font-size:26px;font-weight:500;color:var(--gold);line-height:1.1}
+.stats span{font-size:11.5px;color:var(--cream-faint);line-height:1.35;display:block;margin-top:4px}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:10px 16px;border-radius:10px;font-size:14px;font-weight:500;
+  text-decoration:none;border:1px solid var(--line);transition:transform .15s,background .2s}
+.btn:hover{transform:translateY(-1px);background:rgba(245,242,235,.06)}
+.btn.gold{background:var(--gold);color:var(--ink);border-color:transparent}
+.btn.gold:hover{background:#c6bdff}
+.formula{font-family:var(--mono);font-size:12.5px;background:rgba(245,242,235,.05);border:1px solid var(--line);
+  border-radius:10px;padding:12px 14px;margin:10px 0 14px;color:var(--cream);line-height:1.8}
+.formula em{color:var(--gold);font-style:normal}
 
-/* ---------- contact ---------- */
-.contact{
-  text-align:center;border:1px solid var(--line);border-radius:20px;
-  background:linear-gradient(170deg,var(--ink-2),var(--ink));
-  padding:80px 30px;position:relative;overflow:hidden;
-}
-.contact::before{
-  content:'';position:absolute;inset:0;pointer-events:none;
-  background:radial-gradient(560px 240px at 50% -10%,rgba(242,179,61,.1),transparent);
-}
-.contact h2{margin-bottom:14px}
-.contact .lede{margin:0 auto 34px}
-.contact-links{display:flex;justify-content:center;gap:22px;margin-top:36px;flex-wrap:wrap}
-.contact-links a{
-  font-family:var(--mono);font-size:13px;color:var(--cream-dim);text-decoration:none;
-  transition:color .25s;
-}
-.contact-links a:hover{color:var(--gold)}
+/* Intro */
+#intro{position:fixed;inset:0;z-index:20;display:grid;place-items:center;padding:24px;
+  background:radial-gradient(ellipse at center,rgba(28,27,46,.55),rgba(28,27,46,.9));transition:opacity .6s}
+#intro.hide{opacity:0;pointer-events:none}
+.intro-card{max-width:560px;text-align:center}
+.intro-card .k{font-family:var(--mono);font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:16px}
+.intro-card h1{font-family:var(--display);font-weight:700;font-size:clamp(40px,7vw,68px);line-height:1.05;letter-spacing:-.02em}
+.intro-card h1 em{font-style:normal;color:var(--gold)}
+.intro-card p{color:var(--cream-dim);margin:18px auto 0;max-width:440px;line-height:1.6}
+.keys{display:flex;flex-wrap:wrap;justify-content:center;gap:16px;margin:26px 0;font-size:13px;color:var(--cream-dim)}
+.keys span{display:flex;gap:6px;align-items:center}
+.intro-card .btns{justify-content:center}
+.intro-card .btn{padding:13px 22px;font-size:15px}
+#loading{font-family:var(--mono);font-size:12px;color:var(--cream-faint);margin-top:16px;height:16px}
 
-footer{border-top:1px solid var(--line);padding:30px 0;margin-top:40px}
-.foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;
-  font-family:var(--mono);font-size:12px;color:var(--cream-faint)}
+body.night .lbl.zone{border-color:rgba(95,179,161,.5)}
+.only-touch{display:none}
+@media (pointer:coarse){.only-touch{display:inline}.only-mouse{display:none}}
+@media (max-width:720px){
+  .hint{display:none}
+  .top-left{min-width:0;padding:10px 12px}
+  .role{display:none}
+  #toasts{top:auto;bottom:150px;left:12px;right:12px;align-items:stretch}
+  .toast{max-width:none}
+  #banner{top:16%;max-width:calc(100vw - 32px)}
+  .top-right .pill span.txt{display:none}
+  .travel{bottom:max(12px,env(safe-area-inset-bottom));width:calc(100vw - 24px);justify-content:space-between}
+  .travel button{padding:8px 6px;font-size:11px;flex-direction:column;gap:2px;flex:1}
+  #prompt{bottom:90px;font-size:13px;max-width:calc(100vw - 32px)}
+  #panel{top:auto;left:8px;right:8px;bottom:8px;width:auto;height:72vh;transform:translateY(calc(100% + 16px))}
+  .pbody{padding:26px 20px}
+  .stats b{font-size:22px}
+}
+@media (prefers-reduced-motion:reduce){#prompt{animation:none}}
 </style>
 </head>
 <body>
-<div id="progress" aria-hidden="true"></div>
+<canvas id="world" tabindex="0" aria-label="Interactive 3D island portfolio of Simarjeet Kaur"></canvas>
+<div id="labels" aria-hidden="true"></div>
 
-<nav>
-  <div class="wrap nav-inner">
-    <a class="logo" href="#top">simarjeet<b>.kaur</b></a>
-    <ul class="nav-links">
-      <li><a href="#experience">Experience</a></li>
-      <li><a href="#projects">Projects</a></li>
-      <li><a href="#skills">Skills</a></li>
-      <li><a class="nav-cta" href="#contact">Get in touch</a></li>
+<div class="hud top-left glass">
+  <a class="logo" href="./">simarjeet<b>.kaur</b></a>
+  <div class="role">GenAI &amp; Backend Engineer</div>
+  <details class="quests" open>
+    <summary><span>Side quests</span><span id="qcount">0/6</span></summary>
+    <ul>
+      <li data-q="factory"><i></i>Tour the GenAI factory</li>
+      <li data-q="move"><i></i>Drag or push a project</li>
+      <li data-q="drive"><i></i>Take the van for a spin</li>
+      <li data-q="skills"><i></i>Wander the skills grove</li>
+      <li data-q="trail"><i></i>Walk the learning trail</li>
+      <li data-q="hello"><i></i>Check the mailbox</li>
     </ul>
-  </div>
+  </details>
+</div>
+
+<div class="hud top-right">
+  <button class="pill glass" id="nightBtn" title="Toggle day / night (N)"><span id="nightIc">☀️</span><span class="txt" id="nightTxt">Day shift</span></button>
+  <a class="pill glass" href="classic.html" title="Scrollable, no-3D version of this portfolio">🗂️ <span class="txt">Classic view</span></a>
+  <a class="pill glass gold" href="https://drive.google.com/file/d/1bXiv_VEabV9TBCg82iTSzQ9wMAdT5rBR/view" target="_blank" rel="noopener" title="Open my résumé (PDF)">📄 <span class="txt">Résumé</span></a>
+</div>
+
+<nav class="hud travel glass" aria-label="Quick travel">
+  <button data-go="plaza">🏠 <span>Home</span></button>
+  <button data-go="factory">🏭 <span>Experience</span></button>
+  <button data-go="yard">📦 <span>Projects</span></button>
+  <button data-go="grove">✨ <span>Skills</span></button>
+  <button data-go="trail">🧭 <span>Learning</span></button>
+  <button data-go="hello">💌 <span>Contact</span></button>
 </nav>
 
-<!-- ================= HERO ================= -->
-<header class="hero" id="top">
-  <div class="wrap hero-grid">
-    <div>
-      <div class="stage"><span class="hero-kicker"><span class="dot"></span>Open to AI/ML &amp; Backend SDE roles · Gurgaon / Remote</span></div>
-      <h1 class="stage">Hi, I'm Simarjeet <span class="wave hero-emoji">👋</span><br>I turn LLMs into products that <em>actually ship</em>.</h1>
-      <p class="hero-sub stage">GenAI &amp; Backend Engineer <span style="font-size:19px">👩‍💻</span> — fresh off the GenAI Platform team at <strong style="color:var(--cream)">District by Zomato</strong>, where my LLM pipelines, semantic search, and agent tools ran in production, serving real users every day.</p>
-      <p class="type-line stage"><span class="prompt">$</span> <span id="typed"></span><span class="caret"></span></p>
-      <div class="hero-ctas stage">
-        <a class="btn btn-gold" href="#projects">View my work</a>
-        <a class="btn btn-ghost" href="https://github.com/Simarjeet06" target="_blank" rel="noopener">GitHub ↗</a>
-      </div>
+<div class="hint glass">
+  <span class="only-mouse"><b>WASD / arrows</b> move · <b>Shift</b> run<br><b>Click</b> ground to walk · <b>drag</b> objects<br><b>E</b> interact · <b>scroll</b> zoom · <b>N</b> night</span>
+  <span class="only-touch"><b>Tap</b> to walk · <b>drag</b> objects · <b>pinch</b> zoom</span>
+</div>
+
+<button id="prompt"></button>
+<div id="trailCard" class="glass" aria-live="polite"></div>
+<div id="banner"><div class="k" id="bannerK"></div><div class="t" id="bannerT"></div></div>
+<div id="toasts"></div>
+
+<aside id="panel" class="glass" aria-hidden="true" role="dialog" aria-labelledby="ptitle">
+  <button class="close" id="pclose" aria-label="Close panel">✕</button>
+  <div class="pbody" id="pbody"></div>
+</aside>
+
+<div id="intro">
+  <div class="intro-card">
+    <div class="k">Simarjeet Kaur · GenAI &amp; Backend Engineer</div>
+    <h1>Welcome to <em>Simar's Island</em></h1>
+    <p>A small world made of the things I've built. There are LLM pipelines running in a factory, projects you can push around, and a van you can drive.</p>
+    <div class="keys">
+      <span class="only-mouse"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> move</span>
+      <span class="only-mouse"><kbd>E</kbd> interact</span>
+      <span class="only-mouse">🖱 drag objects</span>
+      <span class="only-touch">👆 tap to walk · drag objects</span>
     </div>
-
-    <!-- signature: animated pipeline -->
-    <div class="pipeline-card" aria-hidden="true">
-      <div class="pipeline-head"><span>genai-pipeline · prod</span><span class="ok">● healthy</span></div>
-      <svg class="pipe-svg" viewBox="0 0 440 348" xmlns="http://www.w3.org/2000/svg">
-        <!-- edges -->
-        <path class="edge" d="M110 50 H160"/>
-        <path class="edge-flow f1" d="M110 50 H160" style="opacity:0"/>
-        <path class="edge" d="M270 50 H320"/>
-        <path class="edge-flow f2" d="M270 50 H320" style="opacity:0"/>
-        <path class="edge" d="M375 72 V110 Q375 120 365 120 H230"/>
-        <path class="edge-flow f3" d="M375 72 V110 Q375 120 365 120 H230" style="opacity:0"/>
-        <path class="edge" d="M120 120 H65 Q55 120 55 130 V168"/>
-        <path class="edge-flow f4" d="M120 120 H65 Q55 120 55 130 V168" style="opacity:0"/>
-        <path class="edge" d="M110 190 H160"/>
-        <path class="edge-flow f5" d="M110 190 H160" style="opacity:0"/>
-
-        <!-- nodes -->
-        <g class="node n1">
-          <rect x="10" y="28" width="100" height="44" rx="9"/>
-          <rect class="glow" x="10" y="28" width="100" height="44" rx="9"/>
-          <text x="60" y="47" text-anchor="middle">ingest</text>
-          <text class="sub" x="60" y="61" text-anchor="middle">images · video</text>
-        </g>
-        <g class="node n2">
-          <rect x="160" y="28" width="110" height="44" rx="9"/>
-          <rect class="glow" x="160" y="28" width="110" height="44" rx="9"/>
-          <text x="215" y="47" text-anchor="middle">llm · stage 1</text>
-          <text class="sub" x="215" y="61" text-anchor="middle">candidate tags</text>
-        </g>
-        <g class="node n3">
-          <rect x="320" y="28" width="110" height="44" rx="9"/>
-          <rect class="glow" x="320" y="28" width="110" height="44" rx="9"/>
-          <text x="375" y="47" text-anchor="middle">llm · stage 2</text>
-          <text class="sub" x="375" y="61" text-anchor="middle">36-tag taxonomy</text>
-        </g>
-        <g class="node n4">
-          <rect x="120" y="98" width="110" height="44" rx="9"/>
-          <rect class="glow" x="120" y="98" width="110" height="44" rx="9"/>
-          <text x="175" y="117" text-anchor="middle">embed</text>
-          <text class="sub" x="175" y="131" text-anchor="middle">vectors</text>
-        </g>
-        <g class="node n5">
-          <rect x="10" y="168" width="100" height="44" rx="9"/>
-          <rect class="glow" x="10" y="168" width="100" height="44" rx="9"/>
-          <text x="60" y="187" text-anchor="middle">opensearch</text>
-          <text class="sub" x="60" y="201" text-anchor="middle">hybrid search</text>
-        </g>
-        <g class="node n6">
-          <rect x="160" y="168" width="110" height="44" rx="9"/>
-          <rect class="glow" x="160" y="168" width="110" height="44" rx="9"/>
-          <text x="215" y="187" text-anchor="middle">serve</text>
-          <text class="sub" x="215" y="201" text-anchor="middle">autosuggest · agents</text>
-        </g>
-
-        <!-- deploy edge: from her laptop up into the pipeline -->
-        <path class="edge" d="M300 292 V240 Q300 230 290 230 H240 Q230 230 230 222 V212"/>
-        <path class="edge-flow" d="M300 292 V240 Q300 230 290 230 H240 Q230 230 230 222 V212" style="animation-direction:reverse"/>
-        <text x="316" y="238" style="font-family:'JetBrains Mono',monospace" font-size="9" fill="#7E7A70">git push → deploy</text>
-
-        <!-- ===== girl coding scene ===== -->
-        <g id="coder">
-          <!-- floating code symbols -->
-          <text class="float-sym" x="352" y="252" style="font-family:'JetBrains Mono',monospace" font-size="13" fill="#F2B33D">{ }</text>
-          <text class="float-sym d2" x="392" y="266" style="font-family:'JetBrains Mono',monospace" font-size="12" fill="#5FB3A1">&lt;/&gt;</text>
-          <text class="float-sym d3" x="330" y="268" style="font-family:'JetBrains Mono',monospace" font-size="11" fill="#F2B33D">✦</text>
-
-          <!-- chair -->
-          <rect x="346" y="296" width="6" height="40" rx="3" fill="#232120"/>
-          <rect x="332" y="334" width="34" height="5" rx="2.5" fill="#232120"/>
-          <path d="M382 292 q10 0 10 10 v22" stroke="#232120" stroke-width="6" fill="none" stroke-linecap="round"/>
-
-          <!-- girl -->
-          <!-- hair back + bun -->
-          <circle cx="374" cy="264" r="8" fill="#2B211C"/>
-          <path d="M344 274 q-3 -22 16 -24 q20 -2 20 20 l-2 14 q-18 6 -32 0 z" fill="#2B211C"/>
-          <!-- face -->
-          <circle cx="352" cy="276" r="12" fill="#E8B48C"/>
-          <!-- hair front sweep -->
-          <path d="M341 272 q1 -14 14 -14 q12 0 13 12 q-8 -6 -14 -5 q-8 1 -13 7 z" fill="#2B211C"/>
-          <!-- glasses hint -->
-          <circle cx="347" cy="277" r="3.4" fill="none" stroke="#F2B33D" stroke-width="1"/>
-          <circle cx="356" cy="277" r="3.4" fill="none" stroke="#F2B33D" stroke-width="1"/>
-          <line x1="350.4" y1="277" x2="352.6" y2="277" stroke="#F2B33D" stroke-width="1"/>
-          <!-- smile -->
-          <path d="M349 283 q3 2.4 6 0" stroke="#B5713F" stroke-width="1.2" fill="none" stroke-linecap="round"/>
-          <!-- body (teal sweater) -->
-          <path d="M340 322 q-2 -26 16 -30 q16 -3 20 12 l4 18 z" fill="#3E7A6D"/>
-          <!-- arm to keyboard -->
-          <path d="M344 300 q-14 6 -22 14" stroke="#3E7A6D" stroke-width="7" fill="none" stroke-linecap="round"/>
-          <circle cx="320" cy="315" r="3.4" fill="#E8B48C"/>
-
-          <!-- laptop -->
-          <g>
-            <rect x="282" y="288" width="34" height="26" rx="2.5" fill="#1A1917" stroke="#F2B33D" stroke-width="1"/>
-            <!-- code lines on screen -->
-            <rect class="codeline c1" x="286" y="293" width="14" height="2" rx="1"/>
-            <rect class="codeline c2" x="286" y="298" width="22" height="2" rx="1" fill="#5FB3A1"/>
-            <rect class="codeline c3" x="286" y="303" width="18" height="2" rx="1"/>
-            <path d="M278 314 h42 l6 6 h-54 z" fill="#232120"/>
-          </g>
-
-          <!-- coffee mug + steam -->
-          <rect x="418" y="306" width="11" height="13" rx="2" fill="#F2B33D"/>
-          <path d="M429 309 q6 1 0 7" stroke="#F2B33D" stroke-width="1.6" fill="none"/>
-          <path class="steam" d="M421 302 q2 -3 0 -6"/>
-          <path class="steam s2" d="M426 302 q-2 -3 0 -6"/>
-
-          <!-- desk -->
-          <rect x="266" y="320" width="168" height="4" rx="2" fill="#2E2B28"/>
-          <rect x="276" y="324" width="5" height="20" fill="#232120"/>
-          <rect x="420" y="324" width="5" height="20" fill="#232120"/>
-
-          <!-- little plant -->
-          <rect x="270" y="308" width="9" height="12" rx="1.5" fill="#232120"/>
-          <path d="M274 308 q-4 -8 -8 -9 M274 308 q0 -9 3 -12 M274 308 q5 -6 8 -6" stroke="#5FB3A1" stroke-width="1.6" fill="none" stroke-linecap="round"/>
-        </g>
-      </svg>
-      <div class="pipeline-log" id="pipelog"><span class="t">[ok]</span> dag triggered · city=gurgaon</div>
+    <div class="btns">
+      <button class="btn gold" id="enterBtn">Enter the island ▸</button>
+      <a class="btn" href="classic.html">Classic portfolio</a>
+      <a class="btn" href="https://drive.google.com/file/d/1bXiv_VEabV9TBCg82iTSzQ9wMAdT5rBR/view" target="_blank" rel="noopener">Résumé ↗</a>
     </div>
+    <div id="loading">building the island…</div>
   </div>
+</div>
 
-  <div class="wrap">
-    <div class="stats reveal">
-      <div class="stat"><b>6 months</b><span>building GenAI in production on the platform team at District by Zomato</span></div>
-      <div class="stat"><b>5+ pipelines</b><span>shipped to production — image tagging, curation, video moderation, search &amp; agents</span></div>
-      <div class="stat"><b>9.6 CGPA</b><span>Computer Engineering, Thapar Institute · Merit Scholar</span></div>
+<noscript><p style="position:fixed;inset:0;display:grid;place-items:center;background:#121212;color:#F5F2EB;z-index:99">This page needs JavaScript. <a href="classic.html">Open the classic portfolio →</a></p></noscript>
+
+<script type="module">
+import * as THREE from './vendor/three.module.min.js';
+
+/* =====================================================================
+   CONTENT
+   ===================================================================== */
+const LINKS = {
+  github: 'https://github.com/Simarjeet06',
+  linkedin: 'https://www.linkedin.com/in/simarjeet-kaur-b50462249/',
+  leetcode: 'https://leetcode.com/u/Simarjeet_06/',
+  email: 'mailto:simarjeetkaur6603@gmail.com',
+  resume: 'https://drive.google.com/file/d/1bXiv_VEabV9TBCg82iTSzQ9wMAdT5rBR/view',
+};
+const chips = a => `<div class="chips">${a.map(s => `<span>${s}</span>`).join('')}</div>`;
+const gh = (repo, label = 'View on GitHub ↗') => `<a class="btn" href="https://github.com/Simarjeet06/${repo}" target="_blank" rel="noopener">${label}</a>`;
+const EXP_META = `<div class="meta">GenAI Platform Intern · District by Zomato · Jan – Jun 2026 · Gurgaon</div>`;
+
+const PANELS = {
+  about: { eyebrow: 'Player profile', title: "Hi, I'm Simarjeet 👋", html: `
+    <p>I'm a <strong>GenAI &amp; Backend Engineer</strong>. I turn LLMs into products that actually ship. I recently spent six months on the GenAI Platform team at <strong>District by Zomato</strong>, where my LLM pipelines, semantic search and agent tools ran in production and served real users every day.</p>
+    <div class="stats">
+      <div><b>6 mo</b><span>GenAI in production at District by Zomato</span></div>
+      <div><b>5+</b><span>pipelines shipped to production</span></div>
+      <div><b>9.6</b><span>CGPA · Computer Engg, Thapar · Merit Scholar</span></div>
     </div>
-  </div>
-</header>
+    <p>Before LLMs, I shipped <strong>5+ iOS apps</strong> in Swift and wrote systems code in C/C++. I also build things for my family, like the van ledger parked in the Project Yard.</p>
+    <p><strong>Open to AI/ML &amp; Backend SDE roles</strong> · Gurgaon / Remote</p>
+    <div class="btns"><a class="btn gold" href="${LINKS.email}">Email me</a><a class="btn" href="${LINKS.linkedin}" target="_blank" rel="noopener">LinkedIn ↗</a><a class="btn" href="${LINKS.resume}" target="_blank" rel="noopener">Résumé ↗</a></div>` },
 
-<!-- ================= EXPERIENCE ================= -->
-<section id="experience">
-  <div class="wrap">
-    <div class="reveal">
-      <div class="eyebrow">Experience</div>
-      <h2>Where I learned to ship.</h2>
-      <p class="lede">Six months on a GenAI platform team taught me what it takes to run LLM features in production — careful retries, idempotent pipelines, cost-aware inference, and debugging things when they break at the worst possible time.</p>
-    </div>
+  experience: { eyebrow: 'Experience', title: 'Where I learned to ship.', html: `${EXP_META}
+    <p>Six months on a GenAI platform team taught me what it takes to run LLM features in production: careful retries, idempotent pipelines, cost-aware inference, and debugging when things break at the worst possible time.</p>
+    <ul>
+      <li>Built a <strong>two-stage LLM image tagging pipeline</strong> that classifies restaurant imagery against a 36-tag taxonomy, with confidence-score bucketing, batch inference for cost efficiency, and <strong>idempotent, city-configurable Airflow DAGs</strong>.</li>
+      <li>Designed a <strong>three-stage summary curation pipeline</strong> (aggregation → LLM + web enrichment → synthesis), then embedded its outputs to power <strong>semantic autosuggest and OpenSearch hybrid search</strong>.</li>
+      <li>Developed a <strong>video moderation pipeline</strong> using multimodal LLMs through a centralized AI Gateway with model routing.</li>
+      <li>Built an <strong>MCP server</strong> that exposes Shopping and Movies platform capabilities as tools for AI agents, and integrated curated summaries into a Dining Concierge chatbot.</li>
+      <li>Migrated a production chatbot service across ML platforms and fixed live user-facing CTA and tonality bugs.</li>
+    </ul>
+    ${chips(['Python','FastAPI','Gemini','Airflow','AWS','DynamoDB','OpenSearch','Embeddings','MCP'])}
+    <p>👀 Walk the conveyor. Each machine is one stage of the pipelines above.</p>` },
 
-    <div class="xp-card reveal">
-      <div class="xp-top">
-        <div class="xp-role">GenAI Platform Intern · <span class="xp-co">District by Zomato</span></div>
-        <div class="xp-meta">Jan 2026 — Jun 2026 · Gurgaon</div>
-      </div>
-      <ul class="xp-list">
-        <li>Built a <b>two-stage LLM image tagging pipeline</b> classifying restaurant imagery against a 36-tag taxonomy — confidence-score bucketing, batch inference for cost efficiency, and idempotent, city-configurable <b>Airflow DAGs</b>.</li>
-        <li>Designed a <b>three-stage summary curation pipeline</b> (aggregation → LLM + web enrichment → synthesis), then embedded outputs to power <b>semantic autosuggest and OpenSearch hybrid search</b>.</li>
-        <li>Developed a <b>video moderation pipeline</b> using multimodal LLMs through a centralized AI Gateway with model routing.</li>
-        <li>Built an <b>MCP server</b> exposing Shopping and Movies platform capabilities as tools for AI agents; integrated curated summaries into a Dining Concierge chatbot.</li>
-        <li>Migrated a production chatbot service across ML platforms and fixed live user-facing CTA and tonality bugs.</li>
-      </ul>
-      <div class="tagrow">
-        <span class="tag">Python</span><span class="tag">FastAPI</span><span class="tag">Gemini</span>
-        <span class="tag">Airflow</span><span class="tag">AWS</span><span class="tag">DynamoDB</span>
-        <span class="tag">OpenSearch</span><span class="tag">Embeddings</span><span class="tag">MCP</span>
-      </div>
-    </div>
-  </div>
-</section>
+  tagger: { eyebrow: 'Stage 01 · District by Zomato', title: 'LLM image tagger', html: `${EXP_META}
+    <p>Restaurant photos enter raw (grey) and leave <strong>tagged</strong> (gold). This was a two-stage LLM pipeline that classified imagery against a <strong>36-tag taxonomy</strong>.</p>
+    <ul>
+      <li><strong>Confidence-score bucketing</strong>, so only uncertain tags get a second look</li>
+      <li><strong>Batch inference</strong> to keep per-image cost low at city scale</li>
+      <li><strong>Idempotent, city-configurable Airflow DAGs</strong>, so re-runs never double-write</li>
+    </ul>${chips(['Gemini','Airflow','Python','AWS S3','DynamoDB'])}` },
 
-<!-- ================= PROJECTS ================= -->
-<section id="projects" style="padding-top:0">
-  <div class="wrap">
-    <div class="reveal">
-      <div class="eyebrow">Projects</div>
-      <h2>Things I've built.</h2>
-      <p class="lede">A mix of GenAI systems, backend fundamentals, and the iOS apps where it all started. Every project here taught me something I still use.</p>
-    </div>
+  curate: { eyebrow: 'Stage 02 · District by Zomato', title: 'Summary curation', html: `${EXP_META}
+    <p>A three-stage pipeline: <strong>aggregation → LLM + web enrichment → synthesis</strong>. It turns scattered signals about a place into one curated summary.</p>
+    <p>Those summaries also fed a <strong>Dining Concierge chatbot</strong>, so it answers with curated context instead of guesses.</p>${chips(['LLM','Web enrichment','Prompting','Structured outputs'])}` },
 
-    <div class="filters reveal" role="tablist" aria-label="Project filters">
-      <button class="filter active" data-f="all">All</button>
-      <button class="filter" data-f="genai">GenAI / ML</button>
-      <button class="filter" data-f="backend">Backend</button>
-      <button class="filter" data-f="mobile">Mobile</button>
-    </div>
+  search: { eyebrow: 'Stage 03 · District by Zomato', title: 'Embeddings → hybrid search', html: `${EXP_META}
+    <p>Curated outputs get <strong>embedded</strong> and indexed. That's the teal cloud the boxes fly into. The index powers <strong>semantic autosuggest</strong> and <strong>OpenSearch hybrid search</strong> (lexical + vector) in the product.</p>${chips(['Embeddings','OpenSearch','Hybrid search','RAG'])}` },
 
-    <div class="grid">
-      <article class="card flag reveal" data-cat="genai">
-        <span class="card-cat">GenAI</span>
-        <h3>Image-to-Speech Generator</h3>
-        <p>Three-stage multimodal pipeline: BLIP captions an image, LLaMA 3 (via Ollama + LangChain) turns the caption into a short story, and gTTS voices it — all in a simple Streamlit app.</p>
-        <div class="tagrow"><span class="tag">Python</span><span class="tag">BLIP</span><span class="tag">LLaMA 3</span><span class="tag">LangChain</span><span class="tag">Streamlit</span></div>
-        <a class="card-link" href="https://github.com/Simarjeet06/Image-To-Speech" target="_blank" rel="noopener">View on GitHub <span>→</span></a>
-      </article>
+  dag: { eyebrow: 'Orchestration', title: 'Airflow DAGs', html: `${EXP_META}
+    <p>Every pipeline on this floor is orchestrated by <strong>Airflow</strong>. The DAGs are <strong>idempotent</strong> (safe to re-run) and <strong>city-configurable</strong> (one DAG, many cities). The pulsing nodes overhead are a task running.</p>${chips(['Airflow','Idempotency','Retries','ETL'])}` },
 
-      <article class="card reveal" data-cat="backend">
-        <span class="card-cat">Backend / Systems</span>
-        <h3>Multithreaded Proxy Web Server</h3>
-        <p>Concurrent proxy server in C — thread pooling, request caching, and socket-level networking. Systems fundamentals from the ground up.</p>
-        <div class="tagrow"><span class="tag">C</span><span class="tag">Sockets</span><span class="tag">Multithreading</span></div>
-        <a class="card-link" href="https://github.com/Simarjeet06/MultiThreaded-Proxy-Web-Server" target="_blank" rel="noopener">View on GitHub <span>→</span></a>
-      </article>
+  mcp: { eyebrow: 'Agents · District by Zomato', title: 'MCP server', html: `${EXP_META}
+    <p>I built an <strong>MCP server</strong> that exposes the <strong>Shopping</strong> and <strong>Movies</strong> platform capabilities as tools AI agents can call. Those are the orbs circling the tower.</p>
+    <p>I also integrated curated summaries into a <strong>Dining Concierge</strong> chatbot, and migrated a production chatbot service across ML platforms, fixing live CTA and tonality bugs along the way.</p>${chips(['MCP','Agent tooling','FastAPI','Python'])}` },
 
-      <article class="card reveal" data-cat="mobile">
-        <span class="card-cat">Mobile</span>
-        <h3>LeetTrack</h3>
-        <p>iOS app for tracking LeetCode progress and problem-solving patterns, built with SwiftUI and CoreData.</p>
-        <div class="tagrow"><span class="tag">Swift</span><span class="tag">SwiftUI</span><span class="tag">CoreData</span></div>
-        <a class="card-link" href="https://github.com/Simarjeet06/LeetTrack" target="_blank" rel="noopener">View on GitHub <span>→</span></a>
-      </article>
+  gateway: { eyebrow: 'Infra · District by Zomato', title: 'AI Gateway & video moderation', html: `${EXP_META}
+    <p>All model calls go through a <strong>centralized AI Gateway with model routing</strong>, so each task gets the right model at the right cost. That's why you walk through it to get into the factory.</p>
+    <p>On top of it I built a <strong>video moderation pipeline</strong> using <strong>multimodal LLMs</strong>. It's the monitor flagging frames on the right.</p>${chips(['Multimodal LLMs','Model routing','AI Gateway','Gemini'])}
+    <div class="btns"><button class="btn gold" data-open="experience">Full experience →</button></div>` },
 
-      <article class="card reveal" data-cat="mobile">
-        <span class="card-cat">Mobile</span>
-        <h3>TrackMate</h3>
-        <p>Run-tracking iOS app with MapKit routes, HealthKit calorie monitoring, and Supabase sync.</p>
-        <div class="tagrow"><span class="tag">SwiftUI</span><span class="tag">MapKit</span><span class="tag">Supabase</span></div>
-        <a class="card-link" href="https://github.com/Simarjeet06/TrackMate" target="_blank" rel="noopener">View on GitHub <span>→</span></a>
-      </article>
-    </div>
-  </div>
-</section>
+  vanledger: { eyebrow: 'Project · in use daily', title: 'Van Ledger 🚐', html: `
+    <p>My family runs a <strong>delivery van on day and night shifts</strong>. Every expense, earning and driver salary used to live in a paper register. So I built them an app to replace it.</p>
+    <h3>How it works</h3>
+    <ul>
+      <li><strong>Admins</strong> (family) see the dashboard, every entry, drivers, advances and fixed costs.</li>
+      <li><strong>Drivers</strong> log in with phone + PIN and can only add expenses and payments for <strong>their own shift</strong>, for today or yesterday.</li>
+      <li>Every entry is tagged <strong>Day</strong>, <strong>Night</strong> or <strong>Common</strong> (EMI, insurance…). Those are the three bars next to the van.</li>
+    </ul>
+    <div class="formula">driver balance = salary <em>−</em> substitute pay <em>−</em> advances <em>−</em> salary paid<br>monthly profit = payments <em>−</em> expenses <em>−</em> driver salaries</div>
+    <h3>Engineering bits I'm proud of</h3>
+    <ul>
+      <li>Access rules are enforced in the <strong>database with Postgres row-level security</strong>, not just in the UI.</li>
+      <li>Every insert, edit and delete is written to an <strong>audit log</strong> with who did it.</li>
+      <li>Substitute pay is charged to the shift it covered, so a covered shift is <strong>never paid for twice</strong>.</li>
+      <li>Bill photos are <strong>compressed on the phone</strong> and stored in a private bucket. All of this runs on free tiers.</li>
+    </ul>
+    ${chips(['Next.js 16','TypeScript','Supabase','Postgres RLS','Auth','Storage','Tailwind'])}
+    <div class="btns"><a class="btn gold" href="https://van-ledger.vercel.app" target="_blank" rel="noopener">Open the live app ↗</a>${gh('van-ledger')}<button class="btn" data-action="drive">🚐 Drive it</button></div>` },
 
-<!-- ================= SKILLS ================= -->
-<section id="skills" style="padding-top:0">
-  <div class="wrap">
-    <div class="reveal">
-      <div class="eyebrow">Skills</div>
-      <h2>My toolkit.</h2>
-      <p class="lede">The tools I reach for daily — battle-tested in production, not just listed for keywords.</p>
-    </div>
-    <div class="skills-grid">
-      <div class="skill-col lead reveal">
-        <h3>AI / GenAI</h3>
-        <ul>
-          <li>LLM pipelines — prompting, structured outputs, batch inference</li>
-          <li>RAG, vector embeddings &amp; hybrid search (OpenSearch)</li>
-          <li>Multimodal LLMs — image &amp; video understanding</li>
-          <li>MCP &amp; agent tooling</li>
-          <li>Model routing &amp; AI gateway patterns</li>
-        </ul>
-      </div>
-      <div class="skill-col reveal">
-        <h3>Backend &amp; Data</h3>
-        <ul>
-          <li>Python · FastAPI</li>
-          <li>Airflow ETL &amp; orchestration</li>
-          <li>PostgreSQL · DynamoDB · MongoDB</li>
-          <li>AWS (EC2, S3) · Docker</li>
-          <li>REST API design</li>
-        </ul>
-      </div>
-      <div class="skill-col reveal">
-        <h3>Also</h3>
-        <ul>
-          <li>Swift &amp; SwiftUI — 5+ shipped iOS apps</li>
-          <li>C / C++ · systems programming</li>
-          <li>DSA — active on LeetCode</li>
-          <li>Git · Linux · shell</li>
-        </ul>
-      </div>
-    </div>
-  </div>
-</section>
+  img2speech: { eyebrow: 'Project · GenAI', title: 'Image-to-Speech Generator', html: `
+    <p>A three-stage multimodal pipeline. <strong>BLIP</strong> captions an image, <strong>LLaMA 3</strong> (via Ollama + LangChain) turns the caption into a short story, and <strong>gTTS</strong> voices it, all inside a simple Streamlit app.</p>
+    ${chips(['Python','BLIP','LLaMA 3','LangChain','Ollama','Streamlit'])}<div class="btns">${gh('Image-To-Speech')}</div>` },
 
-<!-- ================= CONTACT ================= -->
-<section id="contact" style="padding-top:0">
-  <div class="wrap">
-    <div class="contact reveal">
-      <div class="eyebrow" style="justify-content:center">Contact</div>
-      <h2>Let's build something together. <span style="font-size:.8em">👩‍💻</span></h2>
-      <p class="lede">I'm looking for AI/ML and Backend SDE roles where I can keep shipping LLM-powered products. Whether you have a role in mind, a question about my work, or just want to talk GenAI — I'd love to hear from you.</p>
-      <a class="btn btn-gold" href="mailto:simarjeetkaur6603@gmail.com">simarjeetkaur6603@gmail.com</a>
-      <div class="contact-links">
-        <a href="https://github.com/Simarjeet06" target="_blank" rel="noopener">github ↗</a>
-        <a href="https://www.linkedin.com/in/simarjeet-kaur-b50462249/" target="_blank" rel="noopener">linkedin ↗</a>
-        <a href="https://leetcode.com/u/Simarjeet_06/" target="_blank" rel="noopener">leetcode ↗</a>
-      </div>
-    </div>
-  </div>
-</section>
+  proxy: { eyebrow: 'Project · Backend / Systems', title: 'Multithreaded Proxy Web Server', html: `
+    <p>A concurrent proxy server written in <strong>C</strong>, with thread pooling, request caching, and socket-level networking. Systems fundamentals from the ground up. The blinking LEDs are its worker threads.</p>
+    ${chips(['C','Sockets','Multithreading','LRU cache'])}<div class="btns">${gh('MultiThreaded-Proxy-Web-Server')}</div>` },
 
-<footer>
-  <div class="wrap foot">
-    <span>© 2026 Simarjeet Kaur</span>
-    <span>python main.py --mode=dream_job</span>
-  </div>
-</footer>
+  leettrack: { eyebrow: 'Project · Mobile', title: 'LeetTrack', html: `
+    <p>An iOS app for tracking LeetCode progress and problem-solving patterns, built with <strong>SwiftUI</strong> and <strong>CoreData</strong>.</p>
+    ${chips(['Swift','SwiftUI','CoreData'])}<div class="btns">${gh('LeetTrack')}<a class="btn" href="${LINKS.leetcode}" target="_blank" rel="noopener">My LeetCode ↗</a></div>` },
 
-<script>
-/* ---------- reduced motion flag ---------- */
-const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  trackmate: { eyebrow: 'Project · Mobile', title: 'TrackMate', html: `
+    <p>A run-tracking iOS app with <strong>MapKit</strong> routes, <strong>HealthKit</strong> calorie monitoring, and <strong>Supabase</strong> sync.</p>
+    ${chips(['SwiftUI','MapKit','HealthKit','Supabase'])}<div class="btns">${gh('TrackMate')}</div>` },
 
-/* ---------- typing loop ---------- */
-const lines = [
-  'airflow trigger image_tagging --city gurgaon',
-  'embed summaries --model text-embedding --index opensearch',
-  'mcp serve --tools shopping,movies',
-  'moderate videos --gateway ai-gw --route gemini'
-];
-const typed = document.getElementById('typed');
-if (reduced) { typed.textContent = lines[0]; }
-else {
-  let li = 0, ci = 0, deleting = false;
-  (function tick(){
-    const line = lines[li];
-    typed.textContent = line.slice(0, ci);
-    let d = 42;
-    if (!deleting && ci < line.length) { ci++; }
-    else if (!deleting) { deleting = true; d = 2200; }
-    else if (ci > 0) { ci--; d = 16; }
-    else { deleting = false; li = (li+1) % lines.length; d = 500; }
-    setTimeout(tick, d);
-  })();
+  skills_ai: { eyebrow: 'Skills', title: 'AI / GenAI', html: `<ul>
+    <li>LLM pipelines: prompting, structured outputs, batch inference</li>
+    <li>RAG, vector embeddings &amp; hybrid search (OpenSearch)</li>
+    <li>Multimodal LLMs for image &amp; video understanding</li>
+    <li>MCP &amp; agent tooling</li>
+    <li>Model routing &amp; AI gateway patterns</li></ul>
+    <p>Used daily in production, not just listed for keywords.</p>` },
+  skills_be: { eyebrow: 'Skills', title: 'Backend & Data', html: `<ul>
+    <li>Python · FastAPI</li><li>Airflow ETL &amp; orchestration</li>
+    <li>PostgreSQL (incl. row-level security) · DynamoDB · MongoDB</li>
+    <li>AWS (EC2, S3) · Docker · Supabase</li><li>REST API design</li></ul>` },
+  skills_also: { eyebrow: 'Skills', title: 'Also in my bag', html: `<ul>
+    <li>Swift &amp; SwiftUI: 5+ shipped iOS apps</li><li>C / C++ systems programming</li>
+    <li>Next.js · TypeScript</li><li>DSA, active on LeetCode</li><li>Git · Linux · shell</li></ul>
+    <div class="btns"><a class="btn" href="${LINKS.leetcode}" target="_blank" rel="noopener">LeetCode ↗</a></div>` },
+
+  learning: { eyebrow: 'Learning trail', title: 'How I learn: by building.', html: `
+    <p>I pick something I don't understand yet, build a real thing with it, and ship it. Then I go one layer deeper. That's the whole trail you just walked.</p>
+    <h3>Right now</h3>
+    <ul>
+      <li><strong>orderbook-engine</strong>: a low-latency limit order book and matching engine in <strong>C++17</strong>. Price-time priority, O(1) best price and cancel, no heap allocation per order, then sharded across threads with a <strong>hand-rolled lock-free SPSC ring buffer</strong>. Single book: <strong>7.06M events/s, 42 ns p50</strong>.</li>
+      <li><strong>freshdesk-connector</strong>: a read-only <strong>MCP server</strong> that lets AI agents read helpdesk tickets, threads and contacts, with input validation and a token-bucket rate limiter that honours Retry-After.</li>
+      <li>System design and DSA every day (Striver A2Z, Blind 75, LeetCode).</li>
+    </ul>
+    <div class="btns">${gh('orderbook-engine', 'orderbook-engine ↗')}${gh('freshdesk-connector', 'freshdesk-connector ↗')}${gh('DSA-Progress', 'DSA-Progress ↗')}</div>` },
+  contact: { eyebrow: 'Contact', title: "Let's build something together. 👩‍💻", html: `
+    <p>I'm looking for <strong>AI/ML and Backend SDE roles</strong> where I can keep shipping LLM-powered products. If you have a role in mind, a question about my work, or just want to talk GenAI, I'd love to hear from you.</p>
+    <div class="btns"><a class="btn gold" href="${LINKS.email}">simarjeetkaur6603@gmail.com</a></div>
+    <div class="btns"><a class="btn" href="${LINKS.github}" target="_blank" rel="noopener">GitHub ↗</a><a class="btn" href="${LINKS.linkedin}" target="_blank" rel="noopener">LinkedIn ↗</a><a class="btn" href="${LINKS.leetcode}" target="_blank" rel="noopener">LeetCode ↗</a><a class="btn" href="${LINKS.resume}" target="_blank" rel="noopener">Résumé ↗</a></div>
+    <p style="margin-top:18px">📍 Gurgaon / Remote</p>` },
+};
+
+/* =====================================================================
+   UI
+   ===================================================================== */
+const $ = s => document.querySelector(s);
+const panel = $('#panel'), pbody = $('#pbody');
+let panelKey = null;
+function openPanel(key) {
+  const p = PANELS[key]; if (!p) return;
+  panelKey = key;
+  pbody.innerHTML = `<div class="eyebrow">${p.eyebrow}</div><h2 id="ptitle">${p.title}</h2>${p.html}`;
+  pbody.scrollTop = 0;
+  panel.classList.add('open'); panel.setAttribute('aria-hidden', 'false');
+  if (key === 'contact') quest('hello');
+}
+function closePanel() { panel.classList.remove('open'); panel.setAttribute('aria-hidden', 'true'); panelKey = null; canvas.focus({ preventScroll: true }); }
+$('#pclose').onclick = closePanel;
+pbody.addEventListener('click', e => {
+  const o = e.target.closest('[data-open]'); if (o) openPanel(o.dataset.open);
+  const a = e.target.closest('[data-action="drive"]'); if (a) { closePanel(); startDrive(true); }
+});
+
+function toast(title, msg, icon = '🏆') {
+  const el = document.createElement('div');
+  el.className = 'toast glass';
+  el.innerHTML = `<span class="ic">${icon}</span><span><b>${title}</b>${msg}</span>`;
+  $('#toasts').appendChild(el);
+  setTimeout(() => { el.classList.add('out'); setTimeout(() => el.remove(), 450); }, 3600);
+}
+let bannerTimer;
+function banner(k, t) {
+  $('#bannerK').textContent = k; $('#bannerT').textContent = t;
+  $('#banner').classList.add('show');
+  clearTimeout(bannerTimer); bannerTimer = setTimeout(() => $('#banner').classList.remove('show'), 2600);
 }
 
-/* ---------- pipeline animation ---------- */
-const seq = [
-  {n:'.n1', f:null,  log:'[ok] dag triggered · city=gurgaon'},
-  {n:'.n2', f:'.f1', log:'[llm] stage 1 · candidate tags generated'},
-  {n:'.n3', f:'.f2', log:'[llm] stage 2 · scored vs 36-tag taxonomy'},
-  {n:'.n4', f:'.f3', log:'[embed] summaries → vectors (768d)'},
-  {n:'.n5', f:'.f4', log:'[index] opensearch hybrid · knn + bm25'},
-  {n:'.n6', f:'.f5', log:'[serve] autosuggest + agent tools live'}
-];
-const logEl = document.getElementById('pipelog');
-let paused = false;
-function setLog(text){
-  logEl.innerHTML = '<span class="t">' + text.split(' ')[0] + '</span> ' + text.split(' ').slice(1).join(' ');
+const QUESTS = { factory: 'Toured the GenAI factory', move: 'Rearranged the project yard', drive: 'Took the van for a spin', skills: 'Wandered the skills grove', hello: 'Checked the mailbox', trail: 'Walked the whole learning trail' };
+const done = new Set();
+function quest(id) {
+  if (done.has(id) || !QUESTS[id]) return;
+  done.add(id);
+  document.querySelector(`.quests li[data-q="${id}"]`)?.classList.add('done');
+  $('#qcount').textContent = `${done.size}/6`;
+  toast('Quest complete', QUESTS[id]);
+  if (done.size === 6) setTimeout(() => toast('All quests done 🎉', "You've seen everything. Now let's talk!", '💛'), 900);
 }
-function paint(step){
-  document.querySelectorAll('.node').forEach(n=>n.classList.remove('active'));
-  document.querySelectorAll('.edge-flow').forEach(e=>e.style.opacity=0);
-  for (let i = 0; i <= step; i++) {
-    document.querySelector(seq[i].n)?.classList.add('active');
-    if (seq[i].f) document.querySelector(seq[i].f).style.opacity = 1;
+
+/* =====================================================================
+   THREE SETUP
+   ===================================================================== */
+const canvas = $('#world');
+let renderer;
+try {
+  renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
+} catch (err) {
+  location.replace('classic.html');
+  throw err;
+}
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.setSize(innerWidth, innerHeight);
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(42, innerWidth / innerHeight, 0.1, 400);
+const SKY = { day: new THREE.Color('#ECE6F3'), night: new THREE.Color('#14132A') };
+scene.background = SKY.day.clone();
+scene.fog = new THREE.Fog(SKY.day.clone(), 70, 150);
+
+const hemi = new THREE.HemisphereLight('#f6f3ff', '#8fae8a', 1.5);
+scene.add(hemi);
+const sun = new THREE.DirectionalLight('#fff4e8', 2.5);
+sun.castShadow = true;
+sun.shadow.mapSize.set(2048, 2048);
+Object.assign(sun.shadow.camera, { left: -28, right: 28, top: 28, bottom: -28, near: 1, far: 90 });
+sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.03;
+scene.add(sun, sun.target);
+
+const rand = (() => { let a = 1337; return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; })();
+const M = (color, o = {}) => new THREE.MeshStandardMaterial({ color, roughness: .85, metalness: 0, flatShading: true, ...o });
+function mesh(geo, mat, x = 0, y = 0, z = 0, shadow = true) {
+  const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z);
+  m.castShadow = shadow; m.receiveShadow = true; return m;
+}
+const COL = { ink: '#1C1B2E', ink2: '#2A2942', cream: '#F7F5FB', gold: '#8B7CF6', teal: '#5CC3A4', coral: '#FF8A65', indigo: '#5B6CD9', amber: '#F2B54A' };
+
+/* ---------- canvas text ---------- */
+const FONT = { display: "'Bricolage Grotesque', system-ui, sans-serif", body: "'Plus Jakarta Sans', system-ui, sans-serif", mono: "'JetBrains Mono', monospace" };
+function textTexture(lines, { w = 1024, h = 256, bg = null, radius = 48, border = null } = {}) {
+  const c = document.createElement('canvas'); c.width = w; c.height = h;
+  const g = c.getContext('2d');
+  if (bg) {
+    g.fillStyle = bg; g.beginPath(); g.roundRect(4, 4, w - 8, h - 8, radius); g.fill();
+    if (border) { g.strokeStyle = border; g.lineWidth = 6; g.stroke(); }
   }
-  setLog(seq[step].log);
+  const total = lines.reduce((s, l) => s + l.size * 1.3, 0);
+  let y = (h - total) / 2;
+  g.textAlign = 'center'; g.textBaseline = 'middle';
+  for (const l of lines) {
+    g.font = `${l.weight || 500} ${l.size}px ${FONT[l.font || 'body']}`;
+    g.fillStyle = l.color || COL.cream;
+    g.fillText(l.t, w / 2, y + l.size * .65);
+    y += l.size * 1.3;
+  }
+  const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8;
+  return tex;
 }
-if (!reduced) {
-  let step = 0;
-  setInterval(() => {
-    if (paused) return;
-    paint(step);
-    step = (step + 1) % seq.length;
-  }, 1600);
-} else {
-  document.querySelectorAll('.node').forEach(n=>n.classList.add('active'));
+function textPlane(lines, width, opts = {}) {
+  const { w = 1024, h = 256, lit = false, opacity = 1 } = opts;
+  const map = textTexture(lines, opts);
+  const MatClass = lit ? THREE.MeshStandardMaterial : THREE.MeshBasicMaterial;
+  const mat = new MatClass({ map, transparent: true, opacity, side: THREE.DoubleSide, depthWrite: !lit });
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(width, width * h / w), mat);
+  return m;
 }
-/* hover a node to inspect that stage */
-seq.forEach((s, i) => {
-  const el = document.querySelector(s.n);
-  if (!el) return;
-  el.addEventListener('mouseenter', () => { paused = true; paint(i); });
-  el.addEventListener('mouseleave', () => { paused = false; });
-  el.addEventListener('click', () => { paint(i); });
-});
+function groundText(lines, width, x, z, rotY = 0, opts = {}) {
+  const m = textPlane(lines, width, { lit: true, ...opts });
+  m.rotation.set(-Math.PI / 2, 0, rotY); m.position.set(x, .045, z);
+  m.receiveShadow = true; scene.add(m); return m;
+}
 
-/* ---------- scroll reveal ---------- */
-const io = new IntersectionObserver(entries => {
-  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
-}, {threshold:.12});
-document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+/* ---------- DOM labels ---------- */
+const labels = [];
+const labelRoot = $('#labels');
+function label(html, cls, getPos, maxDist = Infinity) {
+  const el = document.createElement('div');
+  el.className = 'lbl ' + cls; el.innerHTML = html;
+  labelRoot.appendChild(el);
+  const L = { el, getPos, maxDist, visible: true }; labels.push(L); return L;
+}
 
-/* ---------- scroll progress ---------- */
-const prog = document.getElementById('progress');
-addEventListener('scroll', () => {
-  const h = document.documentElement;
-  prog.style.width = (h.scrollTop / (h.scrollHeight - h.clientHeight) * 100) + '%';
-}, {passive:true});
+/* ---------- picking & physics registries ---------- */
+const pickables = [];
+function pickable(obj, pick) { obj.userData.pick = pick; pickables.push(obj); }
+const statics = [];
+const solid = (x, z, r) => statics.push({ x, z, r });
+const bodies = [];
+function body(obj, x, z, r, m, extra = {}) {
+  const b = { obj, x, z, vx: 0, vz: 0, r, m, spin: 0, grabbed: false, controlled: false, active: true, home: { x, z }, lift: 0, ...extra };
+  obj.position.set(x, 0, z); scene.add(obj); bodies.push(b); return b;
+}
+const interactables = [];
+function interact(id, pos, r, text, action) { const I = { id, pos, r, text, action }; interactables.push(I); return I; }
+const P = (x, z) => () => ({ x, z });
 
-/* ---------- project filters ---------- */
-document.querySelectorAll('.filter').forEach(btn => {
-  btn.addEventListener('click', () => {
-    document.querySelectorAll('.filter').forEach(b=>b.classList.remove('active'));
-    btn.classList.add('active');
-    const f = btn.dataset.f;
-    document.querySelectorAll('.card').forEach(c => {
-      const show = f === 'all' || c.dataset.cat === f;
-      c.classList.toggle('hidden', !show);
-      if (show) { c.classList.remove('in'); requestAnimationFrame(()=>c.classList.add('in')); }
-    });
+/* =====================================================================
+   WORLD
+   ===================================================================== */
+const R = 40;
+const ZONES = {
+  plaza:   { name: 'Home', k: 'Welcome', x: 0, z: 0, r: 8, spawn: [0, 6] },
+  factory: { name: 'The GenAI Factory', k: 'Experience · District by Zomato', x: 0, z: -25, r: 13, spawn: [0, -11], quest: 'factory' },
+  yard:    { name: 'Project Yard', k: 'Projects · drag them around', x: 25, z: 0, r: 12, spawn: [14, 0] },
+  grove:   { name: 'Skills Grove', k: 'Skills · the toolkit', x: -25, z: 0, r: 12, spawn: [-14, 0], quest: 'skills' },
+  trail:   { name: 'Learning Trail', k: 'How I learn · step on the stones', x: -16, z: 16, r: 7, spawn: [-8, 9] },
+  hello:   { name: 'Say Hello', k: 'Contact · portals out of here', x: 0, z: 25, r: 11, spawn: [0, 14] },
+};
+
+const lampMats = [];
+const nightLights = [];
+const MAT = {
+  grass: M('#9fc49a'), cliff: M('#b39a8a'), cliffDark: M('#927a6b'), path: M('#efdcc0'),
+  wood: M('#8a6a55'), trunk: M('#6f5446'), leafA: M('#7fb487'), leafB: M('#5f9a74'), leafC: M('#a6d1a0'), blossomA: M('#c9b8f2'), blossomB: M('#f7b9a0'),
+  stone: M('#e6e1ec'), ink: M(COL.ink2, { roughness: .6 }), inkSoft: M('#3a3956'),
+  cream: M(COL.cream), gold: M(COL.gold, { roughness: .5 }), teal: M(COL.teal),
+  coral: M(COL.coral), indigo: M(COL.indigo), white: M('#ffffff'),
+};
+
+function buildIsland() {
+  const top = mesh(new THREE.CylinderGeometry(R, R, 1.2, 96), MAT.grass, 0, -.6, 0, false);
+  scene.add(top);
+  const cg = new THREE.CylinderGeometry(R * .985, R * .42, 14, 48, 5);
+  const p = cg.attributes.position;
+  for (let i = 0; i < p.count; i++) {
+    const x = p.getX(i), y = p.getY(i), z = p.getZ(i);
+    const a = Math.atan2(z, x);
+    const k = 1 + .05 * Math.sin(a * 7 + y * .7) + .035 * Math.sin(a * 17 - y * 1.4) * (y < 6.9 ? 1 : 0);
+    p.setXYZ(i, x * k, y, z * k);
+  }
+  cg.computeVertexNormals();
+  const cliff = mesh(cg, MAT.cliff, 0, -8.2, 0, false); scene.add(cliff);
+  const tip = mesh(new THREE.ConeGeometry(R * .42, 9, 24), MAT.cliffDark, 0, -19.6, 0, false);
+  tip.rotation.x = Math.PI; scene.add(tip);
+
+  // water
+  const waterMat = new THREE.MeshStandardMaterial({ color: '#9ccad8', roughness: .35, metalness: .05 });
+  const water = new THREE.Mesh(new THREE.CircleGeometry(260, 64), waterMat);
+  water.rotation.x = -Math.PI / 2; water.position.y = -4; water.receiveShadow = true;
+  scene.add(water); MAT.water = waterMat;
+
+  // plaza + paths + pads
+  const disc = (r, color, x, z, y = .02) => { const m = mesh(new THREE.CircleGeometry(r, 48), M(color), x, y, z, false); m.rotation.x = -Math.PI / 2; scene.add(m); return m; };
+  disc(7.5, '#efdcc0', 0, 0, .025);
+  disc(6.6, '#e9d3b5', 0, 0, .03);
+  for (const [x, z, w, d] of [[0, -12.5, 4, 10], [0, 12.5, 4, 10], [12.5, 0, 10, 4], [-12.5, 0, 10, 4]]) {
+    const m = mesh(new THREE.BoxGeometry(w, .05, d), MAT.path, x, .02, z, false); scene.add(m);
+  }
+  disc(12.5, '#dcdbea', 0, -25);   // factory floor
+  disc(11.5, '#f0e0c8', 25, 0);    // yard
+  disc(11.5, '#bcdcb2', -25, 0);   // meadow
+  disc(10.5, '#f3d9c6', 0, 25);    // hello
+
+  // stepping-stone ring
+  for (let i = 0; i < 28; i++) {
+    const a = i / 28 * Math.PI * 2;
+    const s = mesh(new THREE.CylinderGeometry(.45, .5, .12, 7), MAT.stone, Math.cos(a) * 7.6, .06, Math.sin(a) * 7.6, false);
+    scene.add(s);
+  }
+}
+
+function tree(x, z, s = 1) {
+  const g = new THREE.Group();
+  g.add(mesh(new THREE.CylinderGeometry(.16 * s, .24 * s, 1.3 * s, 6), MAT.trunk, 0, .65 * s, 0));
+  const kind = rand();
+  if (kind < .5) {
+    const leaf = [MAT.leafA, MAT.leafB][rand() * 2 | 0];
+    g.add(mesh(new THREE.ConeGeometry(1.2 * s, 2.2 * s, 7), leaf, 0, 2.0 * s, 0));
+    g.add(mesh(new THREE.ConeGeometry(.85 * s, 1.7 * s, 7), leaf, 0, 2.9 * s, 0));
+  } else {
+    const leaf = [MAT.blossomA, MAT.leafC, MAT.blossomB, MAT.leafA][rand() * 4 | 0];
+    g.add(mesh(new THREE.IcosahedronGeometry(1.15 * s, 0), leaf, 0, 2.1 * s, 0));
+    g.add(mesh(new THREE.IcosahedronGeometry(.7 * s, 0), leaf, .55 * s, 2.7 * s, .2 * s));
+  }
+  g.position.set(x, 0, z); g.rotation.y = rand() * 6;
+  scene.add(g); solid(x, z, .55 * s);
+}
+
+function scatter() {
+  const avoid = [[0, 0, 10], ...Object.values(ZONES).map(z => [z.x, z.z, z.r + 1.5]), [-14, -21, 4], [14, -25, 4], [10, -19, 3], ...TRAIL_PTS.map(([x, z]) => [x, z, 2.4]), [-24.5, 23.5, 4]];
+  const onPath = (x, z) => (Math.abs(x) < 3.5 && Math.abs(z) < 26) || (Math.abs(z) < 3.5 && Math.abs(x) < 26);
+  const ok = (x, z, pad = 0) => !onPath(x, z) && avoid.every(([ax, az, ar]) => Math.hypot(x - ax, z - az) > ar + pad);
+  let placed = 0, tries = 0;
+  while (placed < 70 && tries++ < 3000) {
+    const a = rand() * Math.PI * 2, r = 9 + rand() * (R - 11.5);
+    const x = Math.cos(a) * r, z = Math.sin(a) * r;
+    if (!ok(x, z, 1) || statics.some(s => Math.hypot(s.x - x, s.z - z) < 2.6)) continue;
+    tree(x, z, .8 + rand() * .55); placed++;
+  }
+  // rocks
+  for (let i = 0; i < 26; i++) {
+    const a = rand() * Math.PI * 2, r = R - 1.5 - rand() * 4;
+    const x = Math.cos(a) * r, z = Math.sin(a) * r;
+    if (!ok(x, z)) continue;
+    const s = .4 + rand() * .8;
+    const m = mesh(new THREE.DodecahedronGeometry(s, 0), MAT.stone, x, s * .4, z);
+    m.rotation.set(rand(), rand(), rand()); scene.add(m); solid(x, z, s * .9);
+  }
+  // flowers (instanced)
+  const fg = new THREE.IcosahedronGeometry(.11, 0);
+  const fm = new THREE.MeshStandardMaterial({ flatShading: true, roughness: .8 });
+  const flowers = new THREE.InstancedMesh(fg, fm, 260);
+  const palette = ['#F2B33D', '#ffffff', '#E8875B', '#f4a7b9', '#c7a6f0'].map(c => new THREE.Color(c));
+  const dummy = new THREE.Object3D(); let n = 0;
+  while (n < 260) {
+    const a = rand() * Math.PI * 2, r = 6 + rand() * (R - 8);
+    const x = Math.cos(a) * r, z = Math.sin(a) * r;
+    if (onPath(x, z)) continue;
+    dummy.position.set(x, .12, z); dummy.updateMatrix();
+    flowers.setMatrixAt(n, dummy.matrix); flowers.setColorAt(n, palette[rand() * palette.length | 0]); n++;
+  }
+  scene.add(flowers);
+}
+
+function lamp(x, z) {
+  const g = new THREE.Group();
+  g.add(mesh(new THREE.CylinderGeometry(.07, .1, 2.6, 6), MAT.ink, 0, 1.3, 0));
+  const bulbMat = M('#fff6e0', { emissive: '#ffc46b', emissiveIntensity: .15 });
+  lampMats.push(bulbMat);
+  g.add(mesh(new THREE.IcosahedronGeometry(.26, 1), bulbMat, 0, 2.75, 0, false));
+  g.add(mesh(new THREE.ConeGeometry(.34, .25, 6), MAT.ink, 0, 3.05, 0));
+  g.position.set(x, 0, z); scene.add(g); solid(x, z, .25);
+}
+function sky() {
+  // stars
+  const sg = new THREE.BufferGeometry(); const pts = [];
+  for (let i = 0; i < 700; i++) {
+    const u = rand() * Math.PI * 2, v = rand() * .45 * Math.PI;
+    pts.push(Math.cos(u) * Math.cos(v) * 170, Math.sin(v) * 170 + 10, Math.sin(u) * Math.cos(v) * 170);
+  }
+  sg.setAttribute('position', new THREE.Float32BufferAttribute(pts, 3));
+  const stars = new THREE.Points(sg, new THREE.PointsMaterial({ color: '#fff', size: .9, sizeAttenuation: true, fog: false }));
+  stars.visible = false; scene.add(stars); world.stars = stars;
+  // clouds
+  const clouds = new THREE.Group();
+  const cm = M('#ffffff', { roughness: 1 });
+  for (let i = 0; i < 14; i++) {
+    const c = new THREE.Group();
+    const n = 3 + (rand() * 3 | 0);
+    for (let j = 0; j < n; j++) c.add(mesh(new THREE.IcosahedronGeometry(1.4 + rand() * 1.6, 0), cm, j * 1.8 - n, rand() * .8, rand() * 1.2, false));
+    const a = rand() * Math.PI * 2, r = 50 + rand() * 35;
+    c.position.set(Math.cos(a) * r, -1 + rand() * 9, Math.sin(a) * r);
+    c.rotation.y = rand() * 6; clouds.add(c);
+  }
+  scene.add(clouds); world.clouds = clouds;
+}
+const world = {};
+
+/* ---------- Home plaza ---------- */
+function buildPlaza() {
+  // welcome billboard
+  const g = new THREE.Group();
+  g.add(mesh(new THREE.BoxGeometry(.25, 3.6, .25), MAT.wood, -3.3, 1.8, 0));
+  g.add(mesh(new THREE.BoxGeometry(.25, 3.6, .25), MAT.wood, 3.3, 1.8, 0));
+  g.add(mesh(new THREE.BoxGeometry(7.4, 2.5, .18), MAT.ink, 0, 2.6, 0));
+  const t = textPlane([
+    { t: "Hi, I'm Simarjeet 👋", size: 96, font: 'display', weight: 500 },
+    { t: 'I turn LLMs into products that actually ship.', size: 50, color: COL.gold },
+    { t: 'GenAI & Backend Engineer · ex-District by Zomato', size: 38, font: 'mono', color: '#C3C0D6', weight: 400 },
+  ], 7, { w: 1400, h: 480 });
+  t.position.set(0, 2.6, .1); g.add(t);
+  g.position.set(0, 0, -4.2); scene.add(g);
+  solid(-3.3, -4.2, .4); solid(3.3, -4.2, .4); solid(-1.6, -4.2, .5); solid(0, -4.2, .5); solid(1.6, -4.2, .5);
+
+  // signpost
+  const sp = new THREE.Group();
+  sp.add(mesh(new THREE.CylinderGeometry(.12, .14, 3.2, 6), MAT.wood, 0, 1.6, 0));
+  const arrows = [['Experience', -Math.PI / 2, 2.8], ['Projects', 0, 2.3], ['Skills', Math.PI, 1.8], ['Contact', Math.PI / 2, 1.3]];
+  for (const [txt, ang, y] of arrows) {
+    const b = new THREE.Group();
+    b.add(mesh(new THREE.BoxGeometry(1.9, .38, .08), MAT.cream, .85, 0, 0));
+    const tp = textPlane([{ t: txt + ' ›', size: 86, color: COL.ink, font: 'body', weight: 600 }], 1.7, { w: 768, h: 160 });
+    tp.position.set(.85, 0, .05); b.add(tp);
+    const tp2 = tp.clone(); tp2.position.z = -.05; tp2.rotation.y = Math.PI; b.add(tp2);
+    b.position.y = y; b.rotation.y = -ang; sp.add(b);
+  }
+  sp.position.set(-4.4, 0, 2.4); scene.add(sp); solid(-4.4, 2.4, .35);
+
+  // profile kiosk
+  const k = new THREE.Group();
+  k.add(mesh(new THREE.BoxGeometry(1.1, 1.1, .8), MAT.ink, 0, .55, 0));
+  const scr = mesh(new THREE.BoxGeometry(1.3, .9, .12), MAT.ink, 0, 1.55, 0); scr.rotation.x = -.35; k.add(scr);
+  const st = textPlane([{ t: 'player.profile', size: 60, font: 'mono', color: COL.gold }, { t: '▸ press E', size: 44, font: 'mono', color: COL.cream }], 1.15, { w: 640, h: 400 });
+  st.position.set(0, 1.56, .08); st.rotation.x = -.35; k.add(st);
+  k.position.set(4.4, 0, 2.4); k.rotation.y = -.5; scene.add(k); solid(4.4, 2.4, .7);
+  pickable(k, { open: () => openPanel('about') });
+  interact('about', P(4.4, 2.4), 2.6, '<kbd>E</kbd> Read my player profile', () => openPanel('about'));
+
+  lamp(-5.6, -5.6); lamp(5.6, -5.6); lamp(-5.6, 5.6); lamp(5.6, 5.6);
+  for (const [x, z] of [[-5.6, -5.6], [5.6, 5.6]]) {
+    const pl = new THREE.PointLight('#ffc46b', 0, 16, 1.6); pl.position.set(x, 2.8, z); scene.add(pl); nightLights.push(pl);
+  }
+  label('Hi! I’m Simar', 'me', () => tmp.set(player.x, 2.75, player.z), 30);
+}
+
+/* ---------- GenAI factory (experience) ---------- */
+const factory = { items: [], dag: [], ledMats: [] };
+function buildFactory() {
+  const Z = -26, X0 = -11, X1 = 11;
+  // conveyor
+  scene.add(mesh(new THREE.BoxGeometry(X1 - X0, .75, 1.7), MAT.ink, 0, .375, Z));
+  scene.add(mesh(new THREE.BoxGeometry(X1 - X0, .06, 1.35), MAT.inkSoft, 0, .78, Z, false));
+  for (const s of [-1, 1]) scene.add(mesh(new THREE.BoxGeometry(X1 - X0, .12, .08), MAT.gold, 0, .85, Z + s * .78, false));
+  for (let x = X0 + .5; x < X1; x += 1.5) solid(x, Z, .95);
+
+  const stages = [
+    { x: -6.5, c: COL.gold, key: 'tagger', a: '01 · LLM TAGGER', b: '36-tag taxonomy · batch inference' },
+    { x: 0, c: COL.coral, key: 'curate', a: '02 · CURATE', b: 'aggregate → LLM + web → synthesize' },
+    { x: 6.5, c: COL.teal, key: 'search', a: '03 · EMBED', b: 'vectors → OpenSearch hybrid search' },
+  ];
+  factory.stages = stages;
+  for (const s of stages) {
+    const g = new THREE.Group();
+    for (const dz of [-1.15, 1.15]) { g.add(mesh(new THREE.BoxGeometry(.5, 2.4, .5), MAT.cream, 0, 1.2, dz)); solid(s.x, Z + dz, .45); }
+    g.add(mesh(new THREE.BoxGeometry(2.3, 1.1, 3), MAT.cream, 0, 2.9, 0));
+    const glow = M(s.c, { emissive: s.c, emissiveIntensity: .6 });
+    factory.ledMats.push(glow);
+    g.add(mesh(new THREE.BoxGeometry(2.32, .16, 3.02), glow, 0, 2.45, 0, false));
+    g.add(mesh(new THREE.CylinderGeometry(.18, .18, .5, 8), MAT.inkSoft, -.5, 3.7, .4));
+    g.add(mesh(new THREE.CylinderGeometry(.12, .12, .7, 8), MAT.inkSoft, .5, 3.8, -.3));
+    const sign = textPlane([{ t: s.a, size: 64, font: 'mono', color: s.c }, { t: s.b, size: 38, color: COL.cream }], 4.2, { w: 1024, h: 260, bg: COL.ink, radius: 36 });
+    sign.position.set(0, 4.55, 0); g.add(sign);
+    g.position.set(s.x, 0, Z); scene.add(g);
+    pickable(g, { open: () => openPanel(s.key) });
+    interact(s.key, P(s.x, Z + 2.2), 2.4, `<kbd>E</kbd> Inspect stage ${s.a.slice(0, 2)} <small>· ${s.a.slice(5).toLowerCase()}</small>`, () => openPanel(s.key));
+  }
+
+  // items on belt
+  const ig = new THREE.BoxGeometry(.5, .5, .5);
+  for (let i = 0; i < 14; i++) {
+    const m = mesh(ig, M('#d6d3e3', { roughness: .5 }), 0, 1.07, Z);
+    scene.add(m); factory.items.push({ m, t: i / 14, X0, X1, Z });
+  }
+
+  // vector cloud
+  const cx = 14.5, cy = 3.6;
+  scene.add(mesh(new THREE.CylinderGeometry(1, 1.3, 1.2, 8), MAT.ink, cx, .6, Z));
+  const ring = mesh(new THREE.TorusGeometry(1.05, .07, 6, 24), M(COL.teal, { emissive: COL.teal, emissiveIntensity: .8 }), cx, 1.25, Z, false);
+  ring.rotation.x = Math.PI / 2; scene.add(ring);
+  solid(cx, Z, 1.3);
+  const pg = new THREE.BufferGeometry(); const pts = [];
+  for (let i = 0; i < 700; i++) {
+    const v = new THREE.Vector3(rand() - .5, rand() - .5, rand() - .5).normalize().multiplyScalar(Math.cbrt(rand()) * 2.2);
+    pts.push(v.x, v.y, v.z);
+  }
+  pg.setAttribute('position', new THREE.Float32BufferAttribute(pts, 3));
+  const cloud = new THREE.Points(pg, new THREE.PointsMaterial({ color: COL.teal, size: .11 }));
+  cloud.position.set(cx, cy, Z); scene.add(cloud);
+  factory.cloud = cloud; factory.cloudPos = new THREE.Vector3(cx, cy, Z);
+  const cloudHit = mesh(new THREE.SphereGeometry(2.3, 8, 6), new THREE.MeshBasicMaterial({ visible: false }), cx, cy, Z, false);
+  scene.add(cloudHit); pickable(cloudHit, { open: () => openPanel('search') });
+  label('vector index', 'chip', () => tmp.set(cx, cy + 2.8, Z), 26);
+
+  // Airflow DAG overhead
+  const nodes = [[-10, 5.8], [-5.5, 5.8], [-1, 6.9], [-1, 4.7], [3.5, 5.8], [8, 5.8]];
+  const edges = [[0, 1], [1, 2], [1, 3], [2, 4], [3, 4], [4, 5]];
+  const dz = Z - 2.6;
+  const lineMat = new THREE.LineBasicMaterial({ color: COL.gold, transparent: true, opacity: .7 });
+  for (const [a, b] of edges) {
+    const geo = new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(nodes[a][0], nodes[a][1], dz), new THREE.Vector3(nodes[b][0], nodes[b][1], dz)]);
+    scene.add(new THREE.Line(geo, lineMat));
+  }
+  const dagGroup = new THREE.Group(); scene.add(dagGroup);
+  for (const [x, y] of nodes) {
+    const mat = M(COL.cream, { emissive: COL.gold, emissiveIntensity: 0 });
+    const m = mesh(new THREE.IcosahedronGeometry(.38, 1), mat, x, y, dz); dagGroup.add(m);
+    factory.dag.push(mat);
+  }
+  pickable(dagGroup, { open: () => openPanel('dag') });
+  label('airflow DAG · idempotent', 'chip', () => tmp.set(-1, 8, dz), 30);
+
+  // AI gateway arch at the zone entrance
+  const ag = new THREE.Group();
+  for (const s of [-1, 1]) { ag.add(mesh(new THREE.BoxGeometry(.7, 4.2, .7), MAT.ink, s * 2.8, 2.1, 0)); solid(s * 2.8, -14, .55); }
+  ag.add(mesh(new THREE.BoxGeometry(6.4, .7, .8), MAT.ink, 0, 4.4, 0));
+  const gs = textPlane([{ t: 'AI GATEWAY', size: 70, font: 'mono', color: COL.gold }, { t: 'model routing · every LLM call passes here', size: 34, color: COL.cream }], 5.4, { w: 1280, h: 230 });
+  gs.position.set(0, 4.4, .42); ag.add(gs);
+  const gs2 = gs.clone(); gs2.position.z = -.42; gs2.rotation.y = Math.PI; ag.add(gs2);
+  const beam = M(COL.gold, { emissive: COL.gold, emissiveIntensity: .7, transparent: true, opacity: .25 });
+  ag.add(mesh(new THREE.BoxGeometry(4.9, .05, .05), beam, 0, 3.9, 0, false));
+  ag.position.set(0, 0, -14); scene.add(ag);
+  pickable(ag, { open: () => openPanel('gateway') });
+  interact('gateway', P(0, -14), 2.6, '<kbd>E</kbd> About the AI Gateway', () => openPanel('gateway'));
+
+  // video moderation monitor
+  const mon = new THREE.Group();
+  mon.add(mesh(new THREE.CylinderGeometry(.12, .12, 1.6, 6), MAT.ink, 0, .8, 0));
+  mon.add(mesh(new THREE.BoxGeometry(2.6, 1.7, .15), MAT.ink, 0, 2.3, 0));
+  const tiles = [];
+  for (let r = 0; r < 2; r++) for (let c = 0; c < 3; c++) {
+    const tm = M('#4d6fae', { emissive: '#4d6fae', emissiveIntensity: .5 });
+    const t = mesh(new THREE.PlaneGeometry(.72, .62), tm, -.8 + c * .8, 2.65 - r * .7, .08, false);
+    mon.add(t); tiles.push(tm);
+  }
+  factory.tiles = tiles;
+  mon.position.set(10, 0, -19); mon.rotation.y = -.55; scene.add(mon); solid(10, -19, .8);
+  pickable(mon, { open: () => openPanel('gateway') });
+  label('video moderation', 'chip', () => tmp.set(10, 3.6, -19), 22);
+
+  // MCP tower
+  const mt = new THREE.Group();
+  mt.add(mesh(new THREE.CylinderGeometry(.8, 1.1, 4.2, 8), MAT.ink, 0, 2.1, 0));
+  mt.add(mesh(new THREE.TorusGeometry(1, .1, 6, 24), M(COL.gold, { emissive: COL.gold, emissiveIntensity: .7 }), 0, 4.3, 0, false).rotateX(Math.PI / 2));
+  mt.add(mesh(new THREE.OctahedronGeometry(.55, 0), M(COL.gold, { emissive: COL.gold, emissiveIntensity: .4 }), 0, 5.1, 0));
+  const orbs = [];
+  [['shopping', COL.coral], ['movies', COL.indigo], ['concierge', COL.teal]].forEach(([n, c], i) => {
+    const o = mesh(new THREE.IcosahedronGeometry(.32, 1), M(c, { emissive: c, emissiveIntensity: .35 }), 0, 0, 0);
+    mt.add(o); orbs.push(o);
+    label(n, 'chip', () => o.getWorldPosition(tmp).setY(o.getWorldPosition(tmp).y + .6), 18);
   });
+  mt.position.set(-14, 0, -21); scene.add(mt); solid(-14, -21, 1.2);
+  factory.mcpOrbs = orbs;
+  pickable(mt, { open: () => openPanel('mcp') });
+  interact('mcp', P(-14, -21), 3, '<kbd>E</kbd> Inspect the MCP server', () => openPanel('mcp'));
+  label('MCP server', 'chip', () => tmp.set(-14, 6.3, -21), 26);
+
+  groundText([{ t: 'THE GENAI FACTORY', size: 120, font: 'mono', color: '#6a5f8f' }], 8, 0, -17.6, 0, { w: 1400, h: 200, opacity: .55 });
+}
+
+/* ---------- Project yard ---------- */
+let van;
+const yard = { leds: [], bars: [] };
+function crate(color) {
+  const g = new THREE.Group();
+  g.add(mesh(new THREE.BoxGeometry(1.4, .7, 1.4), M(color), 0, .35, 0));
+  g.add(mesh(new THREE.BoxGeometry(1.46, .1, 1.46), MAT.gold, 0, .72, 0));
+  return g;
+}
+function buildYard() {
+  // ---- the van ----
+  const v = new THREE.Group();
+  const shell = new THREE.Group(); v.add(shell);
+  shell.add(mesh(new THREE.BoxGeometry(1.9, 1.85, 2.6), MAT.cream, 0, 1.4, -.5));          // cargo box
+  shell.add(mesh(new THREE.BoxGeometry(1.8, 1.15, 1.25), MAT.cream, 0, 1.05, 1.4));        // cab
+  shell.add(mesh(new THREE.BoxGeometry(1.95, .38, 3.95), MAT.inkSoft, 0, .55, .1));         // chassis skirt
+  const glass = M('#2c4a63', { roughness: .2, metalness: .3 });
+  shell.add(mesh(new THREE.BoxGeometry(1.6, .5, .05), glass, 0, 1.35, 2.03, false));         // windscreen
+  for (const s of [-1, 1]) shell.add(mesh(new THREE.BoxGeometry(.05, .45, .8), glass, s * .91, 1.35, 1.4, false));
+  for (const s of [-1, 1]) shell.add(mesh(new THREE.BoxGeometry(.04, .3, 2.6), M('#8B7CF6'), s * .96, .95, -.5, false)); // stripe
+  const head = M('#fff7d6', { emissive: '#ffe08a', emissiveIntensity: .2 }); lampMats.push(head);
+  for (const s of [-1, 1]) shell.add(mesh(new THREE.BoxGeometry(.32, .18, .05), head, s * .6, .82, 2.04, false));
+  for (const s of [-1, 1]) {
+    const side = textPlane([{ t: 'van·ledger', size: 120, font: 'display', color: COL.ink, weight: 600 }, { t: 'DAY · NIGHT · COMMON', size: 44, font: 'mono', color: '#6f5ee0' }], 2.3, { w: 1024, h: 420, lit: true });
+    side.position.set(s * .955, 1.65, -.5); side.rotation.y = s * Math.PI / 2; shell.add(side);
+  }
+  const wheels = [];
+  const wg = new THREE.CylinderGeometry(.42, .42, .32, 12);
+  for (const [x, z] of [[-.9, 1.35], [.9, 1.35], [-.9, -1.25], [.9, -1.25]]) {
+    const wgp = new THREE.Group(); wgp.position.set(x, .42, z);
+    const w = mesh(wg, MAT.ink, 0, 0, 0); w.rotation.z = Math.PI / 2; wgp.add(w);
+    w.add(mesh(new THREE.CylinderGeometry(.18, .18, .34, 6), MAT.stone, 0, 0, 0, false));
+    v.add(wgp); wheels.push(wgp);
+  }
+  van = body(v, 22, 5.5, 1.75, 5, { heading: -Math.PI / 2, speed: 0, wheels, isVan: true });
+  v.rotation.y = van.heading;
+  pickable(v, { body: van, open: () => openPanel('vanledger') });
+  interact('van', () => van, 3.2, '<kbd>E</kbd> Hop in the van <small>· click it for the story</small>', () => startDrive());
+  label('<b>★</b> van-ledger', 'obj', () => tmp.set(van.x, 3.3, van.z), 22);
+
+  // parking bay
+  for (const dx of [-1.6, 1.6]) scene.add(mesh(new THREE.BoxGeometry(4.6, .04, .12), MAT.white, 22, .05, 5.5 + dx, false));
+
+  // ledger bar chart
+  const lx = 29.5, lz = 6.5;
+  const lg = new THREE.Group();
+  lg.add(mesh(new THREE.BoxGeometry(4, .3, 1.6), MAT.ink, 0, .15, 0));
+  [['Day', COL.amber], ['Night', COL.indigo], ['Common', COL.teal]].forEach(([n, c], i) => {
+    const bar = mesh(new THREE.BoxGeometry(.85, 1, .85), M(c, { roughness: .5 }), -1.2 + i * 1.2, 0, 0);
+    lg.add(bar); yard.bars.push(bar);
+    label(n.toLowerCase(), 'chip', () => tmp.set(lx - 1.2 + i * 1.2, .9, lz + 1.1), 16);
+  });
+  lg.position.set(lx, 0, lz); lg.rotation.y = -.35; scene.add(lg);
+  solid(lx - 1.3, lz, .9); solid(lx, lz, .9); solid(lx + 1.3, lz, .9);
+  pickable(lg, { open: () => openPanel('vanledger') });
+  label('ledger · this month', 'chip', () => tmp.set(lx, 3.7, lz), 20);
+
+  // ---- movable projects ----
+  // Image-to-Speech: frame + speaker
+  const a = crate('#5b5390');
+  const frame = mesh(new THREE.BoxGeometry(.95, .75, .08), MAT.cream, -.2, 1.2, 0); a.add(frame);
+  frame.add(mesh(new THREE.PlaneGeometry(.8, .6), M('#8cc3e6'), 0, 0, .045, false));
+  frame.add(mesh(new THREE.CircleGeometry(.1, 10), M(COL.gold, { emissive: COL.gold, emissiveIntensity: .4 }), .22, .14, .05, false));
+  frame.add(mesh(new THREE.ConeGeometry(.28, .3, 3), MAT.leafB, -.15, -.12, .05, false));
+  const spk = mesh(new THREE.ConeGeometry(.25, .45, 10, 1, true), MAT.gold, .45, 1.05, .2); spk.rotation.z = Math.PI / 2; a.add(spk);
+  a.add(mesh(new THREE.BoxGeometry(.18, .22, .22), MAT.ink, .7, 1.05, .2));
+  // Proxy server
+  const b = crate('#3e4f7a');
+  b.add(mesh(new THREE.BoxGeometry(.8, 1.5, .8), MAT.ink, 0, 1.5, 0));
+  for (let i = 0; i < 5; i++) {
+    const lm = M('#5FB3A1', { emissive: '#5FB3A1', emissiveIntensity: .8 });
+    b.add(mesh(new THREE.BoxGeometry(.5, .07, .02), lm, 0, 1.05 + i * .25, .41, false)); yard.leds.push(lm);
+  }
+  // LeetTrack phone
+  const c = crate('#8a5f4a');
+  const ph = mesh(new THREE.BoxGeometry(.65, 1.2, .1), MAT.ink, 0, 1.45, 0); c.add(ph);
+  const ltTex = (() => { const cv = document.createElement('canvas'); cv.width = 128; cv.height = 240; const g = cv.getContext('2d');
+    g.fillStyle = '#1e1d1b'; g.fillRect(0, 0, 128, 240);
+    g.fillStyle = '#F5F2EB'; g.font = '600 16px Inter, sans-serif'; g.fillText('LeetTrack', 14, 28);
+    [[.7, '#5FB3A1'], [.45, '#F2B33D'], [.2, '#E8875B']].forEach(([w, col], i) => { g.fillStyle = '#333'; g.fillRect(14, 60 + i * 40, 100, 16); g.fillStyle = col; g.fillRect(14, 60 + i * 40, 100 * w, 16); });
+    g.fillStyle = '#F2B33D'; g.beginPath(); g.arc(64, 200, 18, 0, 7); g.fill();
+    const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; return t; })();
+  ph.add(mesh(new THREE.PlaneGeometry(.56, 1.05), new THREE.MeshBasicMaterial({ map: ltTex }), 0, 0, .055, false));
+  // TrackMate map tile
+  const d = crate('#4f8a76');
+  const tmTex = (() => { const cv = document.createElement('canvas'); cv.width = 256; cv.height = 256; const g = cv.getContext('2d');
+    g.fillStyle = '#cfe3b8'; g.fillRect(0, 0, 256, 256);
+    g.strokeStyle = '#ffffff'; g.lineWidth = 10; [[0, 80, 256, 70], [90, 0, 120, 256], [0, 190, 256, 210]].forEach(([a1, b1, a2, b2]) => { g.beginPath(); g.moveTo(a1, b1); g.lineTo(a2, b2); g.stroke(); });
+    g.strokeStyle = '#E8875B'; g.lineWidth = 9; g.lineCap = 'round'; g.beginPath(); g.moveTo(30, 230);
+    g.bezierCurveTo(60, 120, 140, 200, 150, 110); g.bezierCurveTo(160, 40, 220, 70, 225, 30); g.stroke();
+    const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; return t; })();
+  const tile = mesh(new THREE.BoxGeometry(1.2, .12, 1.2), M('#ffffff', { map: tmTex, flatShading: false }), 0, .86, 0); d.add(tile);
+  d.add(mesh(new THREE.ConeGeometry(.14, .4, 8), MAT.coral, .38, 1.15, -.42).rotateX(Math.PI));
+  d.add(mesh(new THREE.SphereGeometry(.17, 10, 8), MAT.coral, .38, 1.42, -.42));
+
+  const items = [
+    [a, 19, -5.5, 'img2speech', 'image → speech'],
+    [b, 23.5, -7.5, 'proxy', 'proxy server · C'],
+    [c, 28, -5.8, 'leettrack', 'LeetTrack · iOS'],
+    [d, 30.5, -1, 'trackmate', 'TrackMate · iOS'],
+  ];
+  for (const [g, x, z, key, name] of items) {
+    const bd = body(g, x, z, 1, 1, { key });
+    g.rotation.y = rand() * .8 - .4;
+    pickable(g, { body: bd, open: () => openPanel(key) });
+    interact(key, () => bd, 2.3, `<kbd>E</kbd> Open ${name.split(' ·')[0]} <small>· or drag it</small>`, () => openPanel(key));
+    label(name, 'obj', () => tmp.set(bd.x, 2.65 + bd.obj.position.y, bd.z), 16);
+  }
+  groundText([{ t: 'PROJECT YARD', size: 120, font: 'mono', color: '#6a5f8f' }, { t: 'drag anything · press E by the van', size: 64, font: 'body', color: '#6a5f8f' }], 6.5, 16.5, 0, 0, { w: 1400, h: 340, opacity: .55 });
+}
+
+/* ---------- Skills grove ---------- */
+const grove = { crystals: [], orbs: [] };
+function buildGrove() {
+  const sets = [
+    { key: 'skills_ai', name: 'AI / GenAI', x: -21, z: -5, c: COL.gold, s: ['LLM pipelines', 'RAG', 'embeddings', 'hybrid search', 'multimodal', 'MCP', 'model routing'] },
+    { key: 'skills_be', name: 'Backend & Data', x: -30, z: -3, c: COL.teal, s: ['Python', 'FastAPI', 'Airflow', 'PostgreSQL', 'DynamoDB', 'MongoDB', 'AWS', 'Docker', 'REST'] },
+    { key: 'skills_also', name: 'Also', x: -24, z: 5.5, c: COL.coral, s: ['Swift', 'SwiftUI', 'C / C++', 'Next.js', 'DSA', 'Git · Linux'] },
+  ];
+  for (const set of sets) {
+    const g = new THREE.Group();
+    g.add(mesh(new THREE.CylinderGeometry(1.3, 1.5, .6, 8), MAT.stone, 0, .3, 0));
+    g.add(mesh(new THREE.TorusGeometry(1.2, .06, 6, 32), M(set.c, { emissive: set.c, emissiveIntensity: .7 }), 0, .62, 0, false).rotateX(Math.PI / 2));
+    const cr = mesh(new THREE.OctahedronGeometry(.6, 0), M(set.c, { emissive: set.c, emissiveIntensity: .35, roughness: .3 }), 0, 2.1, 0);
+    g.add(cr); grove.crystals.push(cr);
+    g.position.set(set.x, 0, set.z); scene.add(g); solid(set.x, set.z, 1.5);
+    pickable(g, { open: () => openPanel(set.key) });
+    interact(set.key, P(set.x, set.z), 3, `<kbd>E</kbd> ${set.name} skills`, () => openPanel(set.key));
+    label(set.name, 'obj', () => tmp.set(set.x, 4.1, set.z), 22);
+    set.s.forEach((name, i) => {
+      const o = mesh(new THREE.IcosahedronGeometry(.17, 1), M(set.c, { emissive: set.c, emissiveIntensity: .5 }), 0, 0, 0, false);
+      scene.add(o);
+      const orb = { o, cx: set.x, cz: set.z, a: i / set.s.length * Math.PI * 2, r: 2.3 + (i % 2) * .5, y: 1.3 + (i % 3) * .55, sp: .35 + (i % 2) * .12 };
+      grove.orbs.push(orb);
+      label(name, 'chip', () => tmp.copy(o.position).setY(o.position.y + .35), 11);
+    });
+  }
+  groundText([{ t: 'SKILLS GROVE', size: 120, font: 'mono', color: '#4f7a55' }], 6, -16.5, 0, 0, { w: 1400, h: 200, opacity: .5 });
+}
+
+/* ---------- Contact ---------- */
+const hello = { portals: [] };
+function buildHello() {
+  // mailbox
+  const mb = new THREE.Group();
+  mb.add(mesh(new THREE.BoxGeometry(.18, 1.2, .18), MAT.wood, 0, .6, 0));
+  mb.add(mesh(new THREE.BoxGeometry(.75, .55, 1.05), MAT.gold, 0, 1.45, 0));
+  const lid = mesh(new THREE.CylinderGeometry(.375, .375, 1.05, 12, 1, false, 0, Math.PI), MAT.gold, 0, 1.72, 0);
+  lid.rotation.set(Math.PI / 2, 0, Math.PI / 2); mb.add(lid);
+  const flagG = new THREE.Group(); flagG.position.set(.4, 1.4, -.3);
+  flagG.add(mesh(new THREE.BoxGeometry(.04, .7, .04), MAT.ink, 0, .35, 0));
+  flagG.add(mesh(new THREE.BoxGeometry(.04, .22, .3), MAT.coral, 0, .6, .15));
+  mb.add(flagG); hello.flag = flagG;
+  mb.position.set(0, 0, 20.5); mb.rotation.y = Math.PI; scene.add(mb); solid(0, 20.5, .6);
+  pickable(mb, { open: () => openPanel('contact') });
+  interact('mailbox', P(0, 20.5), 2.6, '<kbd>E</kbd> Check the mailbox', () => openPanel('contact'));
+  label('📬 say hello', 'obj', () => tmp.set(0, 2.9, 20.5), 22);
+
+  const portals = [['GitHub', LINKS.github, '#ffffff'], ['LinkedIn', LINKS.linkedin, '#9ec3f0'], ['LeetCode', LINKS.leetcode, COL.gold], ['Email', LINKS.email, COL.coral]];
+  portals.forEach(([name, url, c], i) => {
+    const x = -7.5 + i * 5, z = 27.5;
+    const g = new THREE.Group();
+    g.add(mesh(new THREE.TorusGeometry(1.25, .16, 8, 28), M(c, { emissive: c, emissiveIntensity: .45 }), 0, 1.55, 0));
+    const inner = new THREE.MeshBasicMaterial({ color: c, transparent: true, opacity: .22, side: THREE.DoubleSide });
+    const disc = mesh(new THREE.CircleGeometry(1.1, 28), inner, 0, 1.55, 0, false); g.add(disc);
+    g.add(mesh(new THREE.CylinderGeometry(.6, .7, .2, 8), MAT.stone, 0, .1, 0));
+    g.position.set(x, 0, z); scene.add(g);
+    hello.portals.push({ g, disc, inner });
+    for (const s of [-1, 1]) solid(x + s * 1.25, z, .3);
+    const go = () => { if (url.startsWith('mailto')) location.href = url; else window.open(url, '_blank', 'noopener'); };
+    pickable(g, { open: go });
+    interact('portal-' + name, P(x, z - .6), 1.9, `<kbd>E</kbd> Step through to ${name} ↗`, go);
+    label(name, 'obj', () => tmp.set(x, 3.4, z), 22);
+  });
+  groundText([{ t: 'SAY HELLO', size: 120, font: 'mono', color: '#6a5f8f' }], 5.5, 0, 16.5, 0, { w: 1400, h: 200, opacity: .55 });
+  lamp(-3.5, 18); lamp(3.5, 18);
+}
+
+/* ---------- Learning trail ---------- */
+const TRAIL = [
+  { y: '2024', icon: '🍎', t: 'Hello, Swift', d: 'First iOS apps: a loan-prediction app, weather, a barcode scanner, a Pokédex. Learned by shipping small things fast.' },
+  { y: '2025', icon: '📱', t: 'SwiftUI, for real', d: 'SheSafe, TrackMate (MapKit + HealthKit + Supabase), LeetTrack, a Threads clone. 5+ iOS apps shipped.' },
+  { y: '2025', icon: '⚙️', t: 'Down to the metal', d: 'A multithreaded proxy web server in C (thread pool, caching, raw sockets) and a parallel file encryptor in C++.' },
+  { y: 'daily', icon: '🧩', t: 'DSA, every single day', d: 'Striver A2Z sheet, Blind 75 and daily LeetCode, tracked publicly in my DSA-Progress repo.' },
+  { y: '2025', icon: '🧠', t: 'Deep learning', d: 'Multi-modal Alzheimer’s progression prediction (LSTMs over incomplete, irregular clinical data) and an image → story → speech pipeline.' },
+  { y: '2026', icon: '🏭', t: 'GenAI in production', d: 'District by Zomato: LLM tagging, curation, hybrid search, video moderation and an MCP server, all running for real users.' },
+  { y: '2026', icon: '🚐', t: 'Building for family', d: 'Van Ledger: replaced my family’s paper register with Next.js + Supabase, with row-level security and an audit log.' },
+  { y: 'now', icon: '⚡', t: 'Low latency & agents', d: 'A C++17 order-book engine at 7M events/s (42 ns p50) with lock-free queues, plus an MCP connector for AI agents.' },
+];
+const TRAIL_PTS = (() => {
+  const p0 = [-6.6, 8.2], p1 = [-9, 20], p2 = [-21, 11], p3 = [-21.5, 21];
+  return TRAIL.map((_, i) => {
+    const t = i / (TRAIL.length - 1), u = 1 - t;
+    return [0, 1].map(k => u * u * u * p0[k] + 3 * u * u * t * p1[k] + 3 * u * t * t * p2[k] + t * t * t * p3[k]);
+  });
+})();
+const trail = { stones: [], lit: new Set(), active: -1, lastShown: -1 };
+function buildTrail() {
+  TRAIL.forEach((m, i) => {
+    const [x, z] = TRAIL_PTS[i];
+    const mat = M('#efe9f7', { emissive: COL.gold, emissiveIntensity: 0 });
+    const st = mesh(new THREE.CylinderGeometry(1.05, 1.15, .22, 8), mat, x, .11, z);
+    scene.add(st);
+    const ring = mesh(new THREE.TorusGeometry(1.1, .05, 6, 32), M(COL.gold, { emissive: COL.gold, emissiveIntensity: .9, transparent: true, opacity: 0 }), x, .24, z, false);
+    ring.rotation.x = Math.PI / 2; scene.add(ring);
+    const num = textPlane([{ t: String(i + 1), size: 150, font: 'display', weight: 700, color: '#6a5f8f' }], .9, { w: 256, h: 256, lit: true });
+    num.rotation.x = -Math.PI / 2; num.position.set(x, .23, z); scene.add(num);
+    trail.stones.push({ st, mat, ring, x, z });
+    label(`${m.icon} ${m.y}`, 'chip', () => tmp.set(x, 1.2 + (trail.lit.has(i) ? .25 : 0), z), 12);
+  });
+  // lighthouse at the end: "now learning"
+  const lx = -24.5, lz = 23.5;
+  const g = new THREE.Group();
+  g.add(mesh(new THREE.CylinderGeometry(1.5, 1.8, .5, 10), MAT.stone, 0, .25, 0));
+  const stripes = [COL.cream, COL.gold, COL.cream, COL.gold, COL.cream];
+  stripes.forEach((c, i) => g.add(mesh(new THREE.CylinderGeometry(1.05 - i * .1, 1.15 - i * .1, 1, 10), M(c), 0, 1 + i, 0)));
+  const lampM = M('#fff6e0', { emissive: '#ffd27a', emissiveIntensity: 1.2 });
+  lampMats.push(lampM);
+  g.add(mesh(new THREE.CylinderGeometry(.55, .55, .7, 10), lampM, 0, 5.85, 0, false));
+  g.add(mesh(new THREE.ConeGeometry(.8, .9, 10), MAT.ink, 0, 6.65, 0));
+  const beam = new THREE.Mesh(new THREE.ConeGeometry(1.6, 9, 16, 1, true), new THREE.MeshBasicMaterial({ color: '#ffe6a6', transparent: true, opacity: .12, side: THREE.DoubleSide, depthWrite: false }));
+  beam.rotation.z = Math.PI / 2; beam.position.set(4.5, 0, 0);
+  const beamPivot = new THREE.Group(); beamPivot.position.y = 5.85; beamPivot.add(beam); g.add(beamPivot);
+  trail.beam = beamPivot;
+  g.position.set(lx, 0, lz); scene.add(g); solid(lx, lz, 1.6);
+  pickable(g, { open: () => openPanel('learning') });
+  interact('learning', P(lx, lz), 3.2, '<kbd>E</kbd> What I’m learning now', () => openPanel('learning'));
+  label('⚡ now learning', 'obj', () => tmp.set(lx, 7.6, lz), 24);
+  groundText([{ t: 'LEARNING TRAIL', size: 120, font: 'mono', color: '#6a5f8f' }, { t: 'step on the stones', size: 64, font: 'body', color: '#6a5f8f' }], 5, -6.5, 12.2, -.6, { w: 1400, h: 340, opacity: .55 });
+}
+const trailCard = $('#trailCard');
+function showTrailCard(i) {
+  const m = TRAIL[i];
+  trailCard.innerHTML = `<div class="n"><span>Milestone ${i + 1} / ${TRAIL.length} · ${m.y}</span><span>${trail.lit.size}/${TRAIL.length} lit</span></div>
+    <h4>${m.icon} ${m.t}</h4><p>${m.d}</p>
+    <div class="dots">${TRAIL.map((_, k) => `<i class="${trail.lit.has(k) ? 'on' : ''}"></i>`).join('')}</div>`;
+  trailCard.classList.add('show');
+  $('#banner').classList.remove('show');
+}
+function updateTrail() {
+  if (drive.on) { trailCard.classList.remove('show'); return; }
+  let on = -1, near = false;
+  trail.stones.forEach((s, i) => {
+    const d = Math.hypot(player.x - s.x, player.z - s.z);
+    if (d < 1.4) on = i;
+    if (d < 4) near = true;
+  });
+  if (on >= 0 && on !== trail.active) {
+    const first = !trail.lit.has(on);
+    trail.lit.add(on); trail.active = on; showTrailCard(on);
+    if (first && trail.lit.size === TRAIL.length) { quest('trail'); setTimeout(() => toast('Trail complete', 'The lighthouse at the end shows what I’m learning now →', '⚡'), 600); }
+  } else if (on < 0) trail.active = -1;
+  if (!near && trail.active < 0) trailCard.classList.remove('show');
+}
+function animateTrail(dt, t) {
+  trail.stones.forEach((s, i) => {
+    const lit = trail.lit.has(i), here = trail.active === i;
+    const target = here ? 1.4 : lit ? .55 : .06 + .06 * Math.sin(t * 2 - i * .6);
+    s.mat.emissiveIntensity += (target - s.mat.emissiveIntensity) * .12;
+    s.st.position.y += ((here ? .22 : lit ? .16 : .11) - s.st.position.y) * .15;
+    s.ring.material.opacity += ((lit ? .9 : 0) - s.ring.material.opacity) * .1;
+    s.ring.scale.setScalar(here ? 1 + .06 * Math.sin(t * 6) : 1);
+  });
+  trail.beam.rotation.y += dt * .9;
+}
+/* ---------- Player ---------- */
+let player;
+const avatar = {};
+function buildPlayer() {
+  const g = new THREE.Group();
+  const skin = M('#d9a37e'), hair = M('#2b1d16'), hoodie = M('#8B7CF6', { roughness: .7 }), pants = M('#2f3350');
+  const legL = new THREE.Group(), legR = new THREE.Group();
+  legL.position.set(-.14, .55, 0); legR.position.set(.14, .55, 0);
+  legL.add(mesh(new THREE.BoxGeometry(.2, .55, .22), pants, 0, -.27, 0));
+  legR.add(mesh(new THREE.BoxGeometry(.2, .55, .22), pants, 0, -.27, 0));
+  legL.add(mesh(new THREE.BoxGeometry(.22, .1, .3), MAT.cream, 0, -.52, .04));
+  legR.add(mesh(new THREE.BoxGeometry(.22, .1, .3), MAT.cream, 0, -.52, .04));
+  g.add(legL, legR);
+  const torso = mesh(new THREE.CapsuleGeometry(.33, .4, 4, 10), hoodie, 0, 1.02, 0); g.add(torso);
+  const armL = new THREE.Group(), armR = new THREE.Group();
+  armL.position.set(-.42, 1.25, 0); armR.position.set(.42, 1.25, 0);
+  armL.add(mesh(new THREE.CapsuleGeometry(.09, .32, 3, 6), hoodie, 0, -.22, 0));
+  armR.add(mesh(new THREE.CapsuleGeometry(.09, .32, 3, 6), hoodie, 0, -.22, 0));
+  g.add(armL, armR);
+  const head = new THREE.Group(); head.position.y = 1.72; g.add(head);
+  head.add(mesh(new THREE.SphereGeometry(.34, 16, 12), skin, 0, 0, 0));
+  const cap = mesh(new THREE.SphereGeometry(.365, 16, 12, 0, Math.PI * 2, 0, Math.PI * .56), hair, 0, .02, -.02);
+  cap.rotation.x = -.38; head.add(cap);
+  head.add(mesh(new THREE.SphereGeometry(.17, 10, 8), hair, 0, .32, -.2));                      // bun
+  head.add(mesh(new THREE.BoxGeometry(.5, .5, .12), hair, 0, -.12, -.27));                       // hair back
+  for (const s of [-1, 1]) {
+    head.add(mesh(new THREE.SphereGeometry(.045, 8, 6), MAT.ink, s * .12, -.02, .31, false));
+    head.add(mesh(new THREE.CircleGeometry(.05, 10), M('#f0a08c'), s * .2, -.11, .29, false).rotateY(s * .5));
+  }
+  // laptop under arm, a little personality
+  const lap = mesh(new THREE.BoxGeometry(.06, .4, .5), M('#c7c9cf', { roughness: .4 }), .52, .95, .05); g.add(lap);
+  g.traverse(o => { if (o.isMesh) o.castShadow = true; });
+  Object.assign(avatar, { legL, legR, armL, armR, head, torso, g });
+  player = body(g, 0, 6, .55, 2, { controlled: true, yaw: 0 });
+}
+
+/* =====================================================================
+   INPUT
+   ===================================================================== */
+const keys = {};
+let started = false;
+addEventListener('keydown', e => {
+  if (e.target.closest && e.target.closest('#panel') && !['Escape'].includes(e.key)) return;
+  const k = e.key.toLowerCase();
+  if (k === 'escape') { if (panelKey) closePanel(); else if (drive.on) stopDrive(); return; }
+  if (!started) { if (k === 'enter' || k === ' ') { e.preventDefault(); enter(); } return; }
+  keys[k] = true;
+  if (['arrowup', 'arrowdown', 'arrowleft', 'arrowright', ' '].includes(k)) e.preventDefault();
+  if (k === 'e' && !e.repeat) { if (drive.on) stopDrive(); else if (nearest) nearest.action(); }
+  if (k === 'n' && !e.repeat) setNight(!night);
 });
+addEventListener('keyup', e => { keys[e.key.toLowerCase()] = false; });
+addEventListener('blur', () => { for (const k in keys) keys[k] = false; });
+
+const ray = new THREE.Raycaster();
+const ndc = new THREE.Vector2();
+const groundPlane = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0);
+const tmp = new THREE.Vector3(), tmp2 = new THREE.Vector3();
+let walkTarget = null, grab = null, press = null;
+const pointers = new Map(); let pinch0 = 0, zoom = 1, zoomGoal = 1;
+
+function setRay(e) { ndc.set(e.clientX / innerWidth * 2 - 1, -(e.clientY / innerHeight) * 2 + 1); ray.setFromCamera(ndc, camera); }
+function groundAt(e, out) { setRay(e); return ray.ray.intersectPlane(groundPlane, out); }
+function pickAt(e) {
+  setRay(e);
+  const hit = ray.intersectObjects(pickables, true)[0];
+  if (!hit) return null;
+  let o = hit.object; while (o && !o.userData.pick) o = o.parent;
+  return o ? o.userData.pick : null;
+}
+
+canvas.addEventListener('pointerdown', e => {
+  if (!started) return;
+  canvas.focus({ preventScroll: true });
+  pointers.set(e.pointerId, e);
+  if (pointers.size === 2) { const [a, b] = [...pointers.values()]; pinch0 = Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY); grab = null; press = null; return; }
+  const pick = pickAt(e);
+  press = { x: e.clientX, y: e.clientY, pick, moved: false };
+  if (pick && pick.body && !(pick.body === van && drive.on)) {
+    grab = { b: pick.body, target: new THREE.Vector3(pick.body.x, 0, pick.body.z) };
+    canvas.setPointerCapture(e.pointerId);
+  }
+});
+canvas.addEventListener('pointermove', e => {
+  if (pointers.has(e.pointerId)) pointers.set(e.pointerId, e);
+  if (pointers.size === 2) {
+    const [a, b] = [...pointers.values()];
+    const d = Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY);
+    if (pinch0) zoomGoal = THREE.MathUtils.clamp(zoomGoal * pinch0 / d, .55, 1.7);
+    pinch0 = d; return;
+  }
+  if (press && Math.hypot(e.clientX - press.x, e.clientY - press.y) > 6) press.moved = true;
+  if (grab) {
+    if (press?.moved) { grab.b.grabbed = true; canvas.style.cursor = 'grabbing'; }
+    groundAt(e, grab.target);
+    return;
+  }
+  if (!press && e.pointerType === 'mouse' && started) {
+    const p = pickAt(e);
+    canvas.style.cursor = p ? (p.body ? 'grab' : 'pointer') : 'default';
+  }
+});
+function endPointer(e) {
+  pointers.delete(e.pointerId);
+  if (pointers.size < 2) pinch0 = 0;
+  if (!press) return;
+  if (grab) {
+    const b = grab.b;
+    if (b.grabbed) {
+      b.grabbed = false;
+      const sp = Math.hypot(b.vx, b.vz); if (sp > 16) { b.vx *= 16 / sp; b.vz *= 16 / sp; }
+      if (!b.isVan) quest('move');
+    } else press.pick.open();
+    grab = null; canvas.style.cursor = 'grab';
+  } else if (!press.moved) {
+    if (press.pick) press.pick.open();
+    else if (groundAt(e, tmp)) { walkTarget = tmp.clone(); marker.position.set(walkTarget.x, .06, walkTarget.z); marker.material.opacity = .9; marker.scale.setScalar(1); }
+  }
+  press = null;
+}
+canvas.addEventListener('pointerup', endPointer);
+canvas.addEventListener('pointercancel', endPointer);
+canvas.addEventListener('wheel', e => { e.preventDefault(); zoomGoal = THREE.MathUtils.clamp(zoomGoal * (1 + Math.sign(e.deltaY) * .1), .55, 1.7); }, { passive: false });
+
+const marker = new THREE.Mesh(new THREE.RingGeometry(.35, .5, 24), new THREE.MeshBasicMaterial({ color: COL.gold, transparent: true, opacity: 0 }));
+marker.rotation.x = -Math.PI / 2; scene.add(marker);
+
+/* ---------- prompt ---------- */
+const promptEl = $('#prompt');
+let nearest = null;
+promptEl.addEventListener('click', () => { if (drive.on) stopDrive(); else nearest?.action(); });
+
+/* ---------- driving ---------- */
+const drive = { on: false };
+function startDrive(teleport = false) {
+  if (drive.on) return;
+  if (teleport) { player.x = van.x + 2.5; player.z = van.z; }
+  drive.on = true; van.controlled = true; van.speed = 0;
+  player.active = false; player.obj.visible = false; walkTarget = null;
+  quest('drive');
+  toast('Driver mode', isTouch ? 'Tap where you want to go. Tap “Exit” to get out.' : 'W/S gas & reverse · A/D steer · E to hop out', '🚐');
+}
+function stopDrive() {
+  if (!drive.on) return;
+  drive.on = false; van.controlled = false;
+  const sx = Math.cos(van.heading), sz = -Math.sin(van.heading);
+  let x = van.x + sx * 2.4, z = van.z + sz * 2.4;
+  if (Math.hypot(x, z) > R - 2.5) { x = van.x - sx * 2.4; z = van.z - sz * 2.4; }
+  player.x = x; player.z = z; player.vx = player.vz = 0;
+  player.active = true; player.obj.visible = true; walkTarget = null;
+}
+
+/* ---------- day / night ---------- */
+let night = false;
+function setNight(on) {
+  night = on;
+  document.body.classList.toggle('night', on);
+  $('#nightIc').textContent = on ? '🌙' : '☀️';
+  $('#nightTxt').textContent = on ? 'Night shift' : 'Day shift';
+  const sky = on ? SKY.night : SKY.day;
+  scene.background.copy(sky); scene.fog.color.copy(sky);
+  document.documentElement.style.background = '#' + sky.getHexString();
+  hemi.intensity = on ? .45 : 1.5;
+  hemi.color.set(on ? '#9aa5e0' : '#f6f3ff'); hemi.groundColor.set(on ? '#1f2433' : '#8fae8a');
+  sun.intensity = on ? .55 : 2.5; sun.color.set(on ? '#b9c4f5' : '#fff4e8');
+  MAT.water.color.set(on ? '#1f3050' : '#9ccad8');
+  lampMats.forEach(m => m.emissiveIntensity = on ? 2.2 : .15);
+  nightLights.forEach(l => l.intensity = on ? 28 : 0);
+  world.stars.visible = on;
+}
+$('#nightBtn').onclick = () => setNight(!night);
+
+/* ---------- quick travel ---------- */
+document.querySelectorAll('[data-go]').forEach(b => b.addEventListener('click', () => {
+  if (!started) enter();
+  const z = ZONES[b.dataset.go];
+  if (drive.on) stopDrive();
+  player.x = z.spawn[0]; player.z = z.spawn[1]; player.vx = player.vz = 0; walkTarget = null;
+  canvas.focus({ preventScroll: true });
+}));
+
+/* =====================================================================
+   SIMULATION
+   ===================================================================== */
+function collidePair(a, b) {
+  const dx = b.x - a.x, dz = b.z - a.z, d = Math.hypot(dx, dz), min = a.r + b.r;
+  if (d >= min || d < 1e-5) return;
+  const nx = dx / d, nz = dz / d, ov = min - d;
+  const ia = a.grabbed ? .05 : 1 / a.m, ib = b.grabbed ? .05 : 1 / b.m, it = ia + ib;
+  a.x -= nx * ov * ia / it; a.z -= nz * ov * ia / it;
+  b.x += nx * ov * ib / it; b.z += nz * ov * ib / it;
+  const vn = (b.vx - a.vx) * nx + (b.vz - a.vz) * nz;
+  if (vn < 0) {
+    const j = -1.35 * vn / it;
+    a.vx -= j * ia * nx; a.vz -= j * ia * nz;
+    b.vx += j * ib * nx; b.vz += j * ib * nz;
+    const vt = (b.vx - a.vx) * -nz + (b.vz - a.vz) * nx;
+    a.spin -= vt * .25 * ia; b.spin += vt * .25 * ib;
+  }
+}
+function collideStatic(b) {
+  for (const s of statics) {
+    const dx = b.x - s.x, dz = b.z - s.z, d = Math.hypot(dx, dz), min = b.r + s.r;
+    if (d >= min || d < 1e-5) continue;
+    const nx = dx / d, nz = dz / d;
+    b.x = s.x + nx * min; b.z = s.z + nz * min;
+    const vn = b.vx * nx + b.vz * nz;
+    if (vn < 0) { b.vx -= 1.4 * vn * nx; b.vz -= 1.4 * vn * nz; }
+  }
+  const d = Math.hypot(b.x, b.z), max = R - 1.2 - b.r;
+  if (d > max) {
+    const nx = b.x / d, nz = b.z / d; b.x = nx * max; b.z = nz * max;
+    const vn = b.vx * nx + b.vz * nz; if (vn > 0) { b.vx -= 1.4 * vn * nx; b.vz -= 1.4 * vn * nz; }
+  }
+}
+const camYaw = 0; // camera looks toward -z
+function updatePlayer(dt) {
+  let ix = (keys.d || keys.arrowright ? 1 : 0) - (keys.a || keys.arrowleft ? 1 : 0);
+  let iz = (keys.s || keys.arrowdown ? 1 : 0) - (keys.w || keys.arrowup ? 1 : 0);
+  if (drive.on) return updateVan(dt, ix, iz);
+  const run = keys.shift ? 11 : 6.5;
+  let tx = 0, tz = 0;
+  if (ix || iz) { const l = Math.hypot(ix, iz); tx = ix / l * run; tz = iz / l * run; walkTarget = null; }
+  else if (walkTarget) {
+    const dx = walkTarget.x - player.x, dz = walkTarget.z - player.z, d = Math.hypot(dx, dz);
+    if (d < .25) walkTarget = null; else { const s = Math.min(run, d * 4 + 1); tx = dx / d * s; tz = dz / d * s; }
+  }
+  const k = 1 - Math.exp(-14 * dt);
+  player.vx += (tx - player.vx) * k; player.vz += (tz - player.vz) * k;
+}
+function updateVan(dt, ix, iz) {
+  let throttle = -iz, steer = -ix;
+  if (walkTarget && !ix && !iz) {
+    const dx = walkTarget.x - van.x, dz = walkTarget.z - van.z, d = Math.hypot(dx, dz);
+    if (d < 2) walkTarget = null;
+    else {
+      let diff = Math.atan2(dx, dz) - van.heading; diff = Math.atan2(Math.sin(diff), Math.cos(diff));
+      steer = THREE.MathUtils.clamp(diff * 2, -1, 1); throttle = Math.abs(diff) > 2.2 ? -.5 : Math.min(1, d / 6);
+    }
+  }
+  const maxF = keys.shift ? 15 : 11;
+  if (throttle > 0) van.speed += throttle * 14 * dt; else if (throttle < 0) van.speed += throttle * (van.speed > 0 ? 22 : 9) * dt;
+  else van.speed *= Math.exp(-2.2 * dt);
+  van.speed = THREE.MathUtils.clamp(van.speed, -5, maxF);
+  van.heading += steer * dt * 1.9 * THREE.MathUtils.clamp(van.speed / 5, -1, 1);
+  van.vx = Math.sin(van.heading) * van.speed; van.vz = Math.cos(van.heading) * van.speed;
+}
+function stepPhysics(dt) {
+  for (const b of bodies) {
+    if (!b.active) continue;
+    if (b.grabbed && grab) {
+      const k = 14;
+      b.vx = THREE.MathUtils.clamp((grab.target.x - b.x) * k, -22, 22);
+      b.vz = THREE.MathUtils.clamp((grab.target.z - b.z) * k, -22, 22);
+    } else if (!b.controlled) {
+      const f = Math.exp(-(b.isVan ? 3.5 : 2.6) * dt); b.vx *= f; b.vz *= f;
+    }
+    b.x += b.vx * dt; b.z += b.vz * dt;
+    b.spin *= Math.exp(-3 * dt);
+  }
+  for (let it = 0; it < 2; it++) {
+    for (let i = 0; i < bodies.length; i++) for (let j = i + 1; j < bodies.length; j++) {
+      if (bodies[i].active && bodies[j].active) collidePair(bodies[i], bodies[j]);
+    }
+    for (const b of bodies) if (b.active) collideStatic(b);
+  }
+  if (drive.on) van.speed = van.vx * Math.sin(van.heading) + van.vz * Math.cos(van.heading);
+  for (const b of bodies) {
+    b.obj.position.x = b.x; b.obj.position.z = b.z;
+    if (b === player) continue;
+    if (b.isVan) {
+      b.heading += b.spin * dt * .3;
+      b.obj.rotation.y = b.heading;
+      const sp = drive.on ? b.speed : Math.hypot(b.vx, b.vz);
+      for (const w of b.wheels) w.rotation.x += sp * dt / .42;
+    } else {
+      b.obj.rotation.y += b.spin * dt;
+      b.lift += ((b.grabbed ? .9 : 0) - b.lift) * (1 - Math.exp(-10 * dt));
+      b.obj.position.y = b.lift;
+      if (!b.moved && Math.hypot(b.x - b.home.x, b.z - b.home.z) > 1.5) { b.moved = true; quest('move'); }
+    }
+  }
+}
+function animatePlayer(dt, t) {
+  const sp = Math.hypot(player.vx, player.vz);
+  if (sp > .3) {
+    const target = Math.atan2(player.vx, player.vz);
+    let d = target - player.yaw; d = Math.atan2(Math.sin(d), Math.cos(d));
+    player.yaw += d * (1 - Math.exp(-14 * dt));
+  }
+  avatar.g.rotation.y = player.yaw;
+  avatar.phase = (avatar.phase || 0) + dt * sp * 1.9;
+  const sw = Math.min(sp / 6, 1) * .75;
+  avatar.legL.rotation.x = Math.sin(avatar.phase) * sw;
+  avatar.legR.rotation.x = -Math.sin(avatar.phase) * sw;
+  avatar.armL.rotation.x = -Math.sin(avatar.phase) * sw * .8;
+  avatar.armR.rotation.x = Math.sin(avatar.phase) * sw * .4;
+  const bob = sp > .3 ? Math.abs(Math.sin(avatar.phase)) * .08 : Math.sin(t * 2) * .02;
+  avatar.g.position.y = bob;
+  avatar.head.rotation.z = sp > .3 ? 0 : Math.sin(t * .8) * .06;
+}
+
+/* ---------- world animation ---------- */
+const stageColors = [new THREE.Color('#d6d3e3'), new THREE.Color(COL.gold), new THREE.Color(COL.coral), new THREE.Color(COL.teal)];
+function animateWorld(dt, t) {
+  // conveyor items
+  const speed = .042;
+  for (const it of factory.items) {
+    it.t = (it.t + dt * speed) % 1;
+    const span = it.X1 - it.X0, beltEnd = .86;
+    const m = it.m;
+    if (it.t < beltEnd) {
+      const x = it.X0 + (it.t / beltEnd) * span;
+      m.position.set(x, 1.07, it.Z); m.scale.setScalar(1);
+      const stage = factory.stages.filter(s => x > s.x).length;
+      m.material.color.copy(stageColors[stage]);
+      m.rotation.y = stage * .4;
+    } else {
+      const u = (it.t - beltEnd) / (1 - beltEnd);
+      tmp.set(it.X1, 1.07, it.Z).lerp(factory.cloudPos, u); tmp.y += Math.sin(u * Math.PI) * 2.2;
+      m.position.copy(tmp); m.scale.setScalar(1 - u * .85); m.rotation.y += dt * 6;
+    }
+  }
+  factory.cloud.rotation.y += dt * .25; factory.cloud.rotation.x = Math.sin(t * .3) * .2;
+  const active = Math.floor(t * 1.6) % factory.dag.length;
+  factory.dag.forEach((m, i) => m.emissiveIntensity += ((i === active ? 1.6 : 0) - m.emissiveIntensity) * .15);
+  factory.ledMats.forEach((m, i) => m.emissiveIntensity = .5 + .35 * Math.sin(t * 3 + i));
+  factory.tiles.forEach((m, i) => {
+    const flagged = Math.floor(t * .7 + i * 1.7) % 6 === 0;
+    m.color.set(flagged ? '#d94b4b' : '#4d6fae'); m.emissive.set(flagged ? '#d94b4b' : '#4d6fae');
+  });
+  factory.mcpOrbs.forEach((o, i) => { const a = t * .8 + i * Math.PI * 2 / 3; o.position.set(Math.cos(a) * 2, 3.4 + Math.sin(t * 2 + i) * .25, Math.sin(a) * 2); });
+  // yard
+  yard.leds.forEach((m, i) => m.emissiveIntensity = (Math.sin(t * (5 + i * 1.3) + i) > .2) ? 1.4 : .1);
+  const base = [2.6, 2.1, 1.2];
+  yard.bars.forEach((b, i) => { const h = base[i] + Math.sin(t * .9 + i * 1.4) * .35; b.scale.y = h; b.position.y = .3 + h / 2; });
+  // grove
+  grove.crystals.forEach((c, i) => { c.rotation.y += dt * .8; c.position.y = 2.1 + Math.sin(t * 1.5 + i) * .18; });
+  for (const o of grove.orbs) { o.a += dt * o.sp; o.o.position.set(o.cx + Math.cos(o.a) * o.r, o.y + Math.sin(t * 1.3 + o.a * 3) * .15, o.cz + Math.sin(o.a) * o.r); }
+  // hello
+  hello.portals.forEach((p, i) => { p.disc.rotation.z = t; p.inner.opacity = .16 + .1 * Math.sin(t * 2 + i); });
+  const nearBox = Math.hypot(player.x, player.z - 20.5) < 4;
+  hello.flag.rotation.z += ((nearBox ? 0 : -Math.PI / 2) - hello.flag.rotation.z) * .1;
+  animateTrail(dt, t);
+  // sky
+  world.clouds.rotation.y += dt * .01;
+  marker.material.opacity *= Math.exp(-2 * dt); marker.scale.multiplyScalar(1 + dt * .6);
+}
+
+/* ---------- zones / prompts ---------- */
+let currentZone = 'plaza';
+const visited = new Set(['plaza']);
+function updateZones() {
+  const px = drive.on ? van.x : player.x, pz = drive.on ? van.z : player.z;
+  let zone = null;
+  for (const [id, z] of Object.entries(ZONES)) if (Math.hypot(px - z.x, pz - z.z) < z.r) zone = id;
+  if (zone && zone !== currentZone) {
+    currentZone = zone;
+    const z = ZONES[zone];
+    if (!visited.has(zone)) { visited.add(zone); banner(z.k, z.name); }
+    if (z.quest) quest(z.quest);
+    document.querySelectorAll('[data-go]').forEach(b => b.classList.toggle('here', b.dataset.go === zone));
+  }
+  updateTrail();
+  // nearest interactable
+  nearest = null;
+  if (drive.on) {
+    promptEl.innerHTML = isTouch ? '🚐 Exit the van' : '<kbd>E</kbd> Hop out of the van';
+    promptEl.classList.add('show'); return;
+  }
+  let best = Infinity;
+  for (const I of interactables) {
+    const p = I.pos(); const d = Math.hypot(p.x - player.x, p.z - player.z);
+    if (d < I.r && d < best) { best = d; nearest = I; }
+  }
+  if (nearest && started) {
+    const html = isTouch ? nearest.text.replace(/<kbd>E<\/kbd>/, '👆') : nearest.text;
+    if (promptEl.dataset.id !== nearest.id) { promptEl.innerHTML = html; promptEl.dataset.id = nearest.id; }
+    promptEl.classList.add('show');
+  } else { promptEl.classList.remove('show'); promptEl.dataset.id = ''; }
+}
+
+/* ---------- labels ---------- */
+function updateLabels() {
+  const w = innerWidth, h = innerHeight;
+  const px = drive.on ? van.x : player.x, pz = drive.on ? van.z : player.z;
+  for (const L of labels) {
+    const p = L.getPos();
+    const far = Math.hypot(p.x - px, p.z - pz) > L.maxDist;
+    tmp2.copy(p).project(camera);
+    const vis = started && !far && tmp2.z < 1 && Math.abs(tmp2.x) < 1.1 && Math.abs(tmp2.y) < 1.1 && !(L.el.classList.contains('me') && drive.on);
+    if (vis !== L.visible) { L.el.style.opacity = vis ? 1 : 0; L.visible = vis; }
+    if (vis) L.el.style.transform = `translate3d(${(tmp2.x + 1) / 2 * w}px, ${(1 - tmp2.y) / 2 * h}px, 0) translate(-50%, -100%)`;
+  }
+}
+
+/* ---------- camera ---------- */
+const camFocus = new THREE.Vector3(0, 0, 6);
+const introAngle = { a: 0 };
+function updateCamera(dt, t) {
+  zoom += (zoomGoal - zoom) * (1 - Math.exp(-8 * dt));
+  const fx = drive.on ? van.x : player.x, fz = drive.on ? van.z : player.z;
+  const k = 1 - Math.exp(-5 * dt);
+  if (!started) {
+    introAngle.a += dt * .08;
+    const r = 52;
+    camera.position.set(Math.sin(introAngle.a) * r, 30, Math.cos(introAngle.a) * r);
+    camera.lookAt(0, -2, 0);
+    return;
+  }
+  camFocus.x += (fx - camFocus.x) * k; camFocus.z += (fz - camFocus.z) * k;
+  const dist = (drive.on ? 1.2 : 1) * zoom;
+  tmp.set(camFocus.x, 13.5 * dist, camFocus.z + 15.5 * dist);
+  camera.position.lerp(tmp, started === 'fresh' ? 1 : 1 - Math.exp(-6 * dt));
+  if (started === 'fresh') started = true;
+  camera.lookAt(camFocus.x, .8, camFocus.z);
+  sun.position.set(camFocus.x + 18, 32, camFocus.z + 14);
+  sun.target.position.set(camFocus.x, 0, camFocus.z);
+}
+
+/* =====================================================================
+   BOOT
+   ===================================================================== */
+function enter() {
+  if (started) return;
+  started = 'fresh';
+  $('#intro').classList.add('hide');
+  camFocus.set(player.x, 0, player.z);
+  canvas.focus({ preventScroll: true });
+  setTimeout(() => banner('Welcome to', "Simar's Island"), 400);
+  setTimeout(() => toast('Tip', isTouch ? 'Tap the ground to walk. Drag the crates in the Project Yard.' : 'Try the van in the Project Yard → press E next to it.', '💡'), 2600);
+}
+$('#enterBtn').onclick = enter;
+
+function resize() {
+  renderer.setSize(innerWidth, innerHeight);
+  camera.aspect = innerWidth / innerHeight;
+  camera.fov = innerWidth < 720 ? 55 : 42;
+  camera.updateProjectionMatrix();
+}
+addEventListener('resize', resize);
+
+const isTouch = matchMedia('(pointer:coarse)').matches;
+if (innerWidth < 720) document.querySelector('.quests').removeAttribute('open');
+const fontsReady = Promise.race([
+  Promise.all(['600 40px "Bricolage Grotesque"', '500 40px "Plus Jakarta Sans"', '600 40px "Plus Jakarta Sans"', '500 40px "JetBrains Mono"'].map(f => document.fonts.load(f))),
+  new Promise(r => setTimeout(r, 2500)),
+]).catch(() => {});
+
+await fontsReady;
+buildIsland(); sky(); buildPlaza(); buildFactory(); buildYard(); buildGrove(); buildHello(); buildTrail(); buildPlayer(); scatter();
+const hour = new Date().getHours();
+if (hour >= 19 || hour < 6) setNight(true);
+resize();
+$('#loading').textContent = night ? 'you’re visiting on the night shift 🌙' : 'island ready ✓';
+window.__island = { player, van, bodies, scene, camera, enter, openPanel, setNight };
+
+let last = performance.now(), T = 0;
+function frame(now) {
+  requestAnimationFrame(frame);
+  const dt = Math.min((now - last) / 1000, 1 / 30); last = now; T += dt;
+  if (document.hidden) return;
+  if (started) { updatePlayer(dt); stepPhysics(dt); animatePlayer(dt, T); updateZones(); }
+  else animatePlayer(dt, T);
+  animateWorld(dt, T);
+  updateCamera(dt, T);
+  renderer.render(scene, camera);
+  updateLabels();
+}
+requestAnimationFrame(frame);
 </script>
 </body>
 </html>
